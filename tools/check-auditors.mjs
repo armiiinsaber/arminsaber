@@ -51,10 +51,13 @@ const FAULTS = [
   { n: 4, what: "hard-coded colour in a single-line rule",
     css: ".entry-status { color: #FF00AA; }",
     tool: "consistency", want: /FAIL {2}styles\.css:\d+ {2}raw literal #FF00AA/ },
-  { n: 5, what: "one word final line in a brief field",
+  // 5, 8 and 9 used to plant in the full briefs. Those left the display when
+  // the cards were cut to one phone screen, and a fault planted inside a
+  // comment never plants, so they now target the summary paragraph.
+  { n: 5, what: "one word final line in a summary paragraph",
     html: [
-      "<dd>It got used, which is the only bar. We&rsquo;re still on it, and Strava feeds the running data automatically. WHOOP sleep is next.</dd>",
-      "<dd>It got used, which is the only bar we ever agreed to hold ourselves to, and we kept at it for month after month after month without ever once stopping to ask whether a single part of what we had built was genuinely working for anybody at all, or whether we had simply grown used to the sight of it sitting there on the screen every morning, unchanged and unexamined and quietly accruing the kind of weight that makes a thing hard to remove later, incomprehensibly.</dd>",
+      "It got used, which is the&nbsp;only&nbsp;bar.</p>",
+      "It got used, which is the only bar we ever agreed to hold ourselves to, and we kept at it for month after month after month without ever once stopping to ask whether a single part of what we had built was genuinely working for anybody at all, or whether we had simply grown used to the sight of it sitting there on the screen every morning, unchanged and unexamined and quietly accruing the kind of weight that makes a thing hard to remove later, incomprehensibly.</p>",
     ],
     tool: "orphans", want: /FAIL\s+orphan\s/ },
   { n: 6, what: "product name forced to wrap at 390",
@@ -64,11 +67,11 @@ const FAULTS = [
     css: "#echoes .entry-meta { margin-left: 12px; }",
     tool: "consistency", want: /FAIL {2}alignment/ },
   { n: 8, what: "spacing value off the scale by a few pixels",
-    css: ".brief-row { padding-top: 26px; }",
+    css: ".sum { padding-top: 26px !important; }",
     tool: "consistency", want: /FAIL {2}spacing {2}26px/ },
   { n: 9, what: "nested element whose parent also holds text",
     css: ".probe-nested { font-weight: 700; }",
-    html: ["which is the only bar.", "which is the <span class=\"probe-nested\">only</span> bar."],
+    html: ["which is the&nbsp;only&nbsp;bar.", "which is the <span class=\"probe-nested\">only</span> bar."],
     tool: "consistency", want: /FAIL {2}cross-role {2}body · weight/ },
   { n: 11, what: "size change on one product title only",
     css: "#klenz .entry-name { font-size: 34px; }",

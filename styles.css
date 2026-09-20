@@ -1723,3 +1723,109 @@ html[data-copy="panel"] .entry-head::after {
 /* the two small mono roles in the hero sat on bare red at 1.43:1; they
    were leaning on scrims that no longer exist, so they take the ink */
 .hero-contact a, .plot-readout { color: var(--ink); }
+
+/* ============================================================
+   THE CARDS
+   Two layers. Collapsed, a card is a composed room: the copy, and
+   the mark large and cut by the card's own edge. Expanded, the
+   space and the content change places: the room tightens to a
+   title bar, the mark recedes, and what opens beneath is one
+   paragraph and at most four facts.
+
+   The hard constraint is that an expanded card fits one iPhone
+   screen with Safari's bars showing, 616px under the ribbon, with
+   nothing to scroll. The copy is written to that budget (55 words,
+   facts of two lines), the space does not stretch to the copy.
+   ============================================================ */
+.entry-head {
+  overflow-x: visible;
+  overflow-y: clip;            /* the mark is cut by the card's own edge */
+  transition: min-height var(--dur-med) var(--ease-out), padding var(--dur-med) var(--ease-out);
+}
+.entry-head > .mark { transition: opacity var(--dur-med) linear; }
+
+/* wide: the mark starts where the copy's lanes end and runs off the
+   right and bottom of the card, so it never sits under the type */
+@media (min-width: 1280px) {
+  .entry-head { min-height: 46vh; }
+  /* anchored by its right edge, so the smaller marks of the minor cards
+     end on the same line as the rest */
+  .entry-head > .mark { --mark-size: 62vh; top: auto; bottom: -20vh; left: auto; right: calc(20% - 62vh); transform: none; }
+  /* the summary follows the head's lanes, so the paragraph starts under the title */
+  .sum { grid-template-columns: 160px minmax(0, 1fr); }
+}
+@media (max-width: 1279px) {
+  /* four columns of facts are too tight for a two-line value until the
+     lane is desktop width, so they pair up below that */
+  .sum-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact--link { grid-column: auto; grid-row: auto; }
+  .fact--wide-sm { grid-column: 1 / -1; }   /* a long URL cannot share a half lane */
+  .entry-head { min-height: 56vh; padding-bottom: var(--s5); }
+  .entry-head > .mark { --mark-size: 46vh; left: auto; right: -10%; bottom: -14vh; }
+}
+@media (max-width: 760px) {
+  .entry-head { min-height: 46svh; padding-block: var(--s4); }
+  .entry-head > .mark { --mark-size: 78vw; right: -24vw; bottom: -16vw; }
+}
+
+/* expanded */
+.entry.is-open .entry-head { min-height: 0; padding-block: var(--s3); }
+.entry.is-open .entry-head > .mark { opacity: 0.28; }
+
+/* the paragraph keeps the page's wrapping rule (balanced above 430,
+   pretty below). Where it runs past six lines the browser stops
+   balancing, and the two that left a runt have their last words bound
+   in the markup, which is the house fix. */
+/* a placeholder is long and takes a row at every width; a long URL or a
+   one-line fact only needs a row of its own on the phone's two columns */
+.fact--wide { grid-column: 1 / -1; }
+/* between the phone grid and the desktop the head has two lanes, and the
+   summary follows them. Before, its copy sat in an implicit column sized
+   by content, so one card with full-width facts stood in a different
+   lane from the other six. */
+@media (min-width: 561px) and (max-width: 760px) {
+  .sum { grid-template-columns: 200px minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .sum { grid-template-columns: minmax(0, 1fr); }
+  .sum > * { grid-column: 1; }
+}
+/* at 360 a URL no longer fits half the card */
+@media (max-width: 374px) {
+  .fact--link { grid-column: 1 / -1; }
+}
+/* a to-fill note is scaffolding: as a block it sets its own line height
+   instead of borrowing the reader's, and the field keeps its role's type */
+.fact dd > mark.ph { display: block; }
+@media (max-width: 560px) {
+  /* on the phone grid the descriptor is its own row, and the paragraph's
+     first sentence says the same thing in full, so it steps aside */
+  .entry.is-open .entry-desc { display: none; }
+  .sum { padding-top: var(--s3); padding-bottom: var(--s3); }
+  .sum-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--s3);
+    padding-top: var(--s2);
+    row-gap: var(--s2);
+  }
+  .fact--link { grid-column: auto; grid-row: auto; }
+  .fact--wide, .fact--wide-sm, .fact--link.fact--wide-sm { grid-column: 1 / -1; }
+  .sum-lede { font-size: 15px; }
+  .fact dd { font-size: 14px; }
+  .sum-labs { margin-top: var(--s2); row-gap: var(--s1); }
+}
+/* a short or narrow screen (an iPhone SE with Safari's bars up shows
+   548px, a small Android is 360 wide) gets the same card a size down,
+   rather than a card with something missing */
+@media (max-width: 374px), (max-width: 560px) and (max-height: 600px) {
+  .entry.is-open .entry-head { padding-block: var(--s2); row-gap: var(--s1); }
+  .sum { padding-top: var(--s2); padding-bottom: var(--s1); }
+  .sum-lede { font-size: 14px; }
+  .sum-facts { margin-top: var(--s2); padding-top: var(--s1); row-gap: var(--s1); column-gap: var(--s2); }
+  .fact dd { font-size: 13px; }
+  .sum-labs { column-gap: var(--s2); }
+  .sum-labs-name { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry-head, .entry-head > .mark { transition: none; }
+}

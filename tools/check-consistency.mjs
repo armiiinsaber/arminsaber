@@ -83,12 +83,8 @@ const ROLES = [
   ["lede", ".sum-lede"],
   ["facts label", ".fact dt"],
   ["facts value", ".fact dd"],
-  ["brief label", ".brief-row dt"],
-  ["brief value", ".brief-row dd"],
   ["outbound link", ".entry-link"],
   ["labs name, scan", ".sum-labs-name"],
-  ["labs name, brief", ".labs-name"],
-  ["brief toggle", ".more-toggle"],
 ];
 
 const PROPS = [
@@ -209,12 +205,10 @@ function auditPage(roles, props) {
 
   const SPACING = [
     ["entry vertical rhythm", ".entry", ["paddingTop", "paddingBottom"]],
-    ["brief row padding", ".brief-row", ["paddingTop", "paddingBottom"]],
     ["facts row gaps", ".sum-facts", ["columnGap", "rowGap", "paddingTop", "marginTop"]],
     ["labs row gaps", ".sum-labs", ["columnGap", "rowGap", "marginTop"]],
     ["scan row gap", ".entry-line", ["columnGap", "marginTop"]],
     ["summary lane", ".sum", ["columnGap", "paddingTop"]],
-    ["brief control", ".entry-more", ["columnGap", "marginTop"]],
   ];
   const spacing = [];
   for (const [label, sel, keys] of SPACING) {
@@ -600,15 +594,9 @@ for (const width of WIDTHS) {
   await page.evaluate(() => document.fonts.ready);
   await new Promise((r) => setTimeout(r, 300));
 
-  for (const state of ["collapsed", "layer 2", "layer 3"]) {
+  for (const state of ["collapsed", "layer 2"]) {
     if (state === "layer 2") {
       await page.evaluate(() => document.querySelector(".expand-all")?.click());
-      await new Promise((r) => setTimeout(r, 900));
-    }
-    if (state === "layer 3") {
-      await page.evaluate(() =>
-        document.querySelectorAll(".entry-more .more-toggle").forEach((b) => b.click()),
-      );
       await new Promise((r) => setTimeout(r, 900));
     }
 
@@ -767,7 +755,7 @@ if (problems.length) {
   for (const [k, n] of Object.entries(byKind)) console.log(`  ${String(n).padStart(3)} ${k}`);
 } else {
   console.log(
-    `\nConsistent at ${WIDTHS.join("px, ")}px, in all three layers: every repeated role ` +
+    `\nConsistent at ${WIDTHS.join("px, ")}px, in both layers: every repeated role ` +
       `shares its type, every space is on the scale, every colour is a token or derived ` +
       `from one, and all seven entries share their lanes.`,
   );

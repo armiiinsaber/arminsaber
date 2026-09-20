@@ -2,7 +2,8 @@
 // Typographic auditor. Renders the page in headless Chrome and fails on
 // four line-breaking faults in visible copy. Runs each width three times,
 // once per layer: the collapsed scan rows, then "Expand all" for every
-// summary, then every "Full brief" open so layer 3 is covered too.
+// summary. There are two layers: the third went when the cards were cut to fit
+// one phone screen, and its copy is held in comments in index.html.
 //
 // The four rules, at every width and in every state:
 //
@@ -264,7 +265,11 @@ function auditPage() {
     }
 
     // 3. three-line cap in the scan layer and in facts values
-    if (el.matches(CAP) && lines.length > CAP_LINES) {
+    // a fact's value is budgeted at two lines: the expanded card has to fit
+    // one phone screen, and a third line on a value is where it stops fitting
+    if (el.matches(".fact dd") && lines.length > 2) {
+      fail("over-three", `${lines.length} lines, a fact's value is capped at 2`);
+    } else if (el.matches(CAP) && lines.length > CAP_LINES) {
       fail("over-three", `${lines.length} lines, cap ${CAP_LINES}`);
     }
 
@@ -323,16 +328,6 @@ for (const width of WIDTHS) {
   hits.push(...scan.found.map((h) => ({ ...h, state: "layer 2" })));
   scan.deferred.forEach((d) => skipped.set(d.where, true));
 
-  // and once more with every full brief open — layer 3, where most of
-  // the copy actually lives
-  await page.evaluate(() =>
-    document.querySelectorAll(".entry-more .more-toggle").forEach((b) => b.click()),
-  );
-  await new Promise((r) => setTimeout(r, 900));
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `full-${width}.png`), fullPage: true });
-  scan = await page.evaluate(auditPage);
-  hits.push(...scan.found.map((h) => ({ ...h, state: "layer 3" })));
-  scan.deferred.forEach((d) => skipped.set(d.where, true));
 
   if (!hits.length) console.log("ok    all four rules pass in every layer");
   for (const where of skipped.keys()) {
@@ -370,7 +365,7 @@ if (failures) {
   }
 } else {
   console.log(
-    `\nClean at ${WIDTHS.join("px, ")}px, in all three layers: no wrapped headings, ` +
+    `\nClean at ${WIDTHS.join("px, ")}px, in both layers: no wrapped headings, ` +
       `the hero breaks evenly, nothing over three lines where it is capped, no orphans and no runts.`,
   );
 }

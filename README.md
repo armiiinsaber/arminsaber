@@ -17,12 +17,27 @@ that axis and tracks where you are.
 The type does not move with it. Both faces are fixed: see
 [the consistency auditor](#before-every-push) for why.
 
-Each project reads in three layers. The collapsed row is the scan: a
-mark, a position, a mini axis, the name, a descriptor of six words or
-fewer, a status and a toggle, and nothing else. The first expand is
-the summary: two sentences and up to four short facts. A quiet control
-under that opens the full brief. Expand all and deep links open the
-summary and never the brief.
+Each project is a card with two layers. Collapsed, it is the scan: a
+mark cut by the card's edge, a position, a mini axis, the name, a
+descriptor of six words or fewer, a status and a toggle. Expanded, the
+room tightens to a title bar and the card shows one paragraph and up to
+four facts.
+
+**The hard constraint: an expanded card fits one iPhone screen, with
+nothing to scroll.** The budget is 616px, which is what an iPhone 14 or
+15 shows under the ribbon with Safari's bars up (664px visible, less the
+48px ribbon). The copy is written to the space, the space does not
+stretch to the copy: **a paragraph of 55 words or fewer, facts whose
+values hold two lines.** A long URL takes a row of its own, and the card
+that carries one gives up a half fact to pay for it. It also holds on
+an iPhone SE (500px) and at 360 by 640, where the card is set one size
+down rather than shown with something missing.
+
+There was a third layer, the full brief, five labelled fields per card.
+It could not fit a screen, so it is gone from the display and held,
+verbatim, in comments beside each card in `index.html`, along with its
+control. Its CSS and its controller in `script.js` are left in place and
+dormant, so lifting a brief out of its comment restores it intact.
 
 ## House rules
 
@@ -103,8 +118,10 @@ of the longest. The hero headline is the only one on the site.
 
 **3. Three lines maximum in the scan layer and in a facts value.**
 That is `.entry-desc`, `.entry-pos`, `.entry-cat`, `.entry-status` and
-the `dt`/`dd` inside `.fact`. Layer 2 ledes and layer 3 brief fields
-are exempt and absent from that selector on purpose: they are prose.
+the `dt`/`dd` inside `.fact`. A fact's value is held tighter, **two
+lines**, because a third is where an expanded card stops fitting a
+phone screen. The summary paragraph is exempt and absent from that
+selector on purpose: it is prose.
 
 **4. No orphans and no runts.** The last line must carry more than one
 word, and must be at least a quarter as wide as the line above it. A
@@ -141,7 +158,7 @@ node tools/check-consistency.mjs
 
 The design consistency auditor. Where the line auditor watches how copy
 breaks, this one watches whether the page is still one design. Same nine
-widths, same three layers, and it prints every value side by side
+widths, both layers, and it prints every value side by side
 so an outlier is obvious.
 
 **1. Type, within a role.** Thirteen repeated roles, from product

@@ -517,6 +517,9 @@
     // the marks: each carries the point its own form gathers around,
     // measured from the drawn shape rather than taken as the box centre
     for (const mk of document.querySelectorAll(".entry-head > .mark")) {
+      // an open card's room is a title bar and its mark has receded, so the
+      // focal point would land on the status label: the lip passes it by
+      if (mk.closest(".entry.is-open")) continue;
       const r = mk.getBoundingClientRect();
       if (!r.width) continue;
       const [fx, fy] = focusOf(mk);
