@@ -1,373 +1,94 @@
 #!/usr/bin/env node
-// Typographic auditor. Renders the page in headless Chrome and fails on
-// four line-breaking faults in visible copy. Runs each width three times,
-// once per layer: the collapsed scan rows, then "Expand all" for every
-// summary. There are two layers: the third went when the cards were cut to fit
-// one phone screen, and its copy is held in comments in index.html.
+// Typographic auditor. Renders every page in headless Chrome at every
+// layout width and fails on line-breaking faults in visible copy.
 //
-// The four rules, at every width and in every state:
+// The rules, at every width, on every page:
 //
-//   1. no-wrap      Headings and product names hold one line. h1, h2, h3
-//                   and .sum-labs-name must not break. The only escape is
-//                   an explicit data-wrap attribute in the markup.
-//   2. unbalanced   An element carrying data-wrap="balanced" may wrap, but
-//                   evenly: no line shorter than a third of the longest.
-//                   The hero headline is the only one on the site.
-//   3. over-three   No text block runs past three lines in the scan layer
-//                   or in a facts value. Layer 2 ledes and layer 3 brief
-//                   fields are exempt, they are meant to be prose.
-// Two things are not copy and are never audited: anything inside an
-// aria-hidden element (the +/- toggles, the ↗ on links) and mark.ph,
-// the to-fill placeholders.
+//   1. orphan      The last line of a text block is never a single word.
+//   2. runt        The last line is never shorter than 40% of the longest
+//                  line in its block. A two word runt is the same fault.
+//   3. no-wrap     A button holds one line.
+//   4. sideways    The page is never wider than the viewport.
+//   5. console     The page logs no errors and no request fails.
 //
-//   4. orphan/runt  The last line must not be a single word, and must not
-//                   be shorter than a quarter of the line above it. A two
-//                   word runt is the same fault as a one word orphan.
+// Anything inside an aria-hidden element is not copy and is not audited.
+// This is a standing constraint, not a one-off pass: if a change cannot
+// satisfy it, the change is wrong, not the rule.
 //
-// This is a standing constraint for the site, not a one-off pass. It holds
-// across redesigns: if a change cannot satisfy these four, the change is
-// wrong, not the rules.
-//
-// Run after every copy or type change:  node tools/check-orphans.mjs
-//
-//   --shots <dir>   also write hero + full-page screenshots there
-//   --width <n>     check one width instead of 1440, 390, 360 (repeatable)
-//   --url <url>     audit a running site instead of the local files
-import { createServer } from "node:http";
-import { readFile, mkdir } from "node:fs/promises";
-import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const require = createRequire(import.meta.url);
-
-/* ---------- arguments ---------- */
+//   node tools/check-orphans.mjs
+//     --width <n>   check one width (repeatable)
+//     --page <p>    check one page, e.g. /echoes/ (repeatable)
+import { pages, serve, launch, pool, WIDTHS } from "./lib.mjs";
 
 const argv = process.argv.slice(2);
-const flag = (name) => {
-  const i = argv.indexOf(name);
-  return i === -1 ? null : argv[i + 1];
-};
-const widths = argv.reduce(
-  (acc, a, i) => (a === "--width" ? [...acc, Number(argv[i + 1])] : acc),
-  [],
-);
-// Widths: every layout boundary in styles.css plus the extremes. The
-// first version of this checked 1440, 390 and 360 only, and the page was
-// failing at 1024, 900, 768, 640 and 560 the whole time without anyone
-// knowing. 360 is the declared floor, the narrowest mainstream phone.
-// Below it the page does have faults (341 and 320 both fail) and they
-// are deliberately out of scope rather than silently unchecked.
-const WIDTHS = widths.length ? widths : [1440, 1024, 900, 760, 640, 560, 430, 390, 360];
-const SHOTS = flag("--shots");
-const EXTERNAL = flag("--url");
+const multi = (name) => argv.reduce((a, x, i) => (x === name ? [...a, argv[i + 1]] : a), []);
+const widths = multi("--width").map(Number);
+const only = multi("--page");
+const W = widths.length ? widths : WIDTHS;
+const P = only.length ? only : await pages();
 
-/* ---------- dependencies ----------
-   puppeteer-core is not a dependency of this repo (there is no build
-   step and no package.json); it is picked up from wherever npm has
-   already put it, including an npx cache. */
+const site = await serve();
+const browser = await launch();
+let failures = 0, checked = 0;
 
-function loadPuppeteer() {
-  const candidates = [
-    "puppeteer",
-    "puppeteer-core",
-    ...(process.env.PUPPETEER_PATH ? [process.env.PUPPETEER_PATH] : []),
-  ];
-  for (const id of candidates) {
-    try {
-      return require(id);
-    } catch {}
-  }
-  const npx = path.join(process.env.HOME || "", ".npm", "_npx");
-  for (const dir of safeDirs(npx)) {
-    const p = path.join(npx, dir, "node_modules", "puppeteer-core");
-    try {
-      return require(p);
-    } catch {}
-  }
-  fail(
-    "puppeteer-core not found.\n" +
-      "  Install it:  npm i -g puppeteer-core\n" +
-      "  Or point at an existing copy:  PUPPETEER_PATH=/path/to/puppeteer-core node tools/check-orphans.mjs",
-  );
-}
-
-function safeDirs(dir) {
-  try {
-    return require("node:fs").readdirSync(dir);
-  } catch {
-    return [];
-  }
-}
-
-function findChrome() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-    "/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-  ].filter(Boolean);
-  const { existsSync } = require("node:fs");
-  const hit = candidates.find((p) => existsSync(p));
-  if (!hit) fail("No Chrome found. Set CHROME_PATH to a Chrome or Chromium binary.");
-  return hit;
-}
-
-function fail(msg) {
-  console.error(msg);
-  process.exit(2);
-}
-
-/* ---------- static server over the working tree ---------- */
-
-const TYPES = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".webp": "image/webp",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-};
-
-function serve() {
-  return new Promise((resolve) => {
-    const server = createServer(async (req, res) => {
-      let rel = decodeURIComponent(req.url.split("?")[0]);
-      if (rel.endsWith("/")) rel += "index.html";
-      const file = path.join(root, path.normalize(rel).replace(/^(\.\.[/\\])+/, ""));
-      try {
-        const body = await readFile(file);
-        res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
-        res.end(body);
-      } catch {
-        res.writeHead(404).end("not found");
+await pool(P.flatMap((p) => W.map((w) => [p, w])), async ([p, w]) => {
+    const page = await browser.newPage();
+    const errs = [];
+    page.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+    page.on("pageerror", (e) => errs.push(e.message));
+    page.on("requestfailed", (r) => errs.push(`request failed ${r.url()}`));
+    page.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url()}`));
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    await page.setViewport({ width: w, height: 900, isMobile: w < 700, hasTouch: w < 700 });
+    await page.goto(site.url + p, { waitUntil: "networkidle0" });
+    await page.evaluate(() => document.fonts.ready);
+    const found = await page.evaluate(() => {
+      const out = [];
+      const BLOCK = "h1,h2,h3,h4,p,li,dd,dt,figcaption,label,.tri-box,.btn,.seg button";
+      const vis = (el) => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); return s.visibility !== "hidden" && s.display !== "none" && r.width > 0 && r.height > 0; };
+      for (const el of document.querySelectorAll(BLOCK)) {
+        if (el.closest("[aria-hidden='true']") || !vis(el)) continue;
+        // only leaves: a block that holds other audited blocks is measured through them
+        if (el.querySelector(BLOCK.replace(/,\.btn|,\.seg button/g, ""))) continue;
+        // words and where they sit
+        const words = [];
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walk.nextNode()); ) {
+          if (n.parentElement.closest("[aria-hidden='true'], svg, canvas, input, .num")) continue;
+          for (const m of n.textContent.matchAll(/\S+/g)) {
+            const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+            const b = r.getBoundingClientRect(); if (b.width) words.push({ t: m[0], top: b.top, bottom: b.bottom, l: b.left, r: b.right });
+          }
+        }
+        if (words.length < 2) continue;
+        const lines = [];
+        // two words share a line when their vertical centres are within half a word's height
+        for (const wd of words) { const cy = (wd.top + wd.bottom) / 2, L = lines.find((x) => Math.abs(cy - (x.top + x.bottom) / 2) < (wd.bottom - wd.top) * 0.5); if (L) { L.words.push(wd.t); L.l = Math.min(L.l, wd.l); L.r = Math.max(L.r, wd.r); } else lines.push({ words: [wd.t], l: wd.l, r: wd.r, top: wd.top, bottom: wd.bottom }); }
+        lines.sort((a, b) => a.top - b.top);
+        const label = `${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : ""} “${el.textContent.trim().replace(/\s+/g, " ").slice(0, 46)}”`;
+        if (el.matches(".btn, .seg button")) { if (lines.length > 1) out.push(`no-wrap  ${label}`); continue; }
+        if (lines.length < 2) continue;
+        const last = lines[lines.length - 1], longest = Math.max(...lines.map((x) => x.r - x.l));
+        if (last.words.length === 1) out.push(`orphan   ${label}  last line: “${last.words[0]}”`);
+        else if ((last.r - last.l) / longest < 0.4) out.push(`runt     ${label}  last line: “${last.words.join(" ")}”`);
       }
+      const over = document.documentElement.scrollWidth - innerWidth;
+      if (over > 0) out.push(`sideways page is ${over}px wider than the viewport`);
+      // the root clips sideways overflow, so scrollWidth alone cannot see content
+      // that is cut off. Anything that ends past the viewport is a fault unless a
+      // stage of its own is clipping it on purpose.
+      for (const el of document.querySelectorAll("main *")) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.right <= innerWidth + 1 || el.closest(".stage, [aria-hidden='true']")) continue;
+        out.push(`sideways ${el.tagName.toLowerCase()}.${typeof el.className === "string" ? el.className.split(" ")[0] : ""} ends ${Math.round(r.right - innerWidth)}px past the viewport`); break;
+      }
+      return out;
     });
-    server.listen(0, "127.0.0.1", () => resolve(server));
-  });
-}
-
-/* ---------- the audit, run inside the page ---------- */
-
-function auditPage() {
-  // leaf-ish blocks that carry copy; a block holding another of these
-  // is a wrapper and is skipped so lines are not counted twice
-  const SEL =
-    "p, h1, h2, h3, dd, dt, li, figcaption, button, a.mono, .sum-labs-name, .entry-status";
-  // rule 1: headings and product names hold one line
-  const NOWRAP = "h1, h2, h3, .sum-labs-name";
-  // rule 3: the scan row and the facts values are capped at three lines.
-  // Ledes and brief fields are prose and are deliberately absent here.
-  const CAP = ".entry-desc, .entry-pos, .entry-cat, .entry-status, .fact dt, .fact dd";
-  const CAP_LINES = 3;
-  const RUNT = 0.25;      // last line against the line above it
-  const BALANCE = 1 / 3;  // shortest line against the longest
-
-  const found = [];
-  const deferred = [];
-
-  for (const el of document.querySelectorAll(SEL)) {
-    if (el.querySelector(SEL)) continue;
-    if (el.closest("[hidden]")) continue;
-
-    // A field still holding a to-fill placeholder is scaffolding. The
-    // browser breaks the whole string including the placeholder, so its
-    // rag says nothing about the copy that will land there, and binding
-    // it now would leave a stale break behind once it is filled. Report
-    // it as deferred rather than passing it silently or failing it.
-    if (el.querySelector("mark.ph")) {
-      const ph = el.closest(".entry");
-      deferred.push({
-        where: [ph && `#${ph.id}`, el.closest(".brief-row, .fact")?.querySelector("dt")?.textContent.trim()]
-          .filter(Boolean)
-          .join(" "),
-      });
-      continue;
-    }
-    const cs = getComputedStyle(el);
-    if (cs.display === "none" || cs.visibility === "hidden") continue;
-    if (!el.getClientRects().length) continue;
-
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-      // decorative glyphs (the +/- toggle, the ↗ on links) are not copy
-      acceptNode: (node) =>
-        node.parentElement && node.parentElement.closest('[aria-hidden="true"]')
-          ? NodeFilter.FILTER_REJECT
-          : NodeFilter.FILTER_ACCEPT,
-    });
-
-    // measure every word where it actually sits, then group by line box
-    const words = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      for (const m of node.nodeValue.matchAll(/\S+/g)) {
-        const range = document.createRange();
-        range.setStart(node, m.index);
-        range.setEnd(node, m.index + m[0].length);
-        const rect = range.getBoundingClientRect();
-        if (!rect.width && !rect.height) continue;
-        words.push({ word: m[0], top: rect.top, left: rect.left, right: rect.right });
-      }
-    }
-    if (!words.length) continue;
-
-    const lines = [];
-    for (const w of words) {
-      const line = lines[lines.length - 1];
-      if (line && Math.abs(line.top - w.top) < 3) {
-        line.words.push(w.word);
-        line.right = Math.max(line.right, w.right);
-      } else {
-        lines.push({ top: w.top, words: [w.word], left: w.left, right: w.right });
-      }
-    }
-    for (const l of lines) l.px = Math.round(l.right - l.left);
-
-    // name the element the way a person would look for it: which entry,
-    // which element, and for a labelled row, which field
-    const tag = el.className
-      ? `${el.tagName.toLowerCase()}.${String(el.className).trim().split(/\s+/).join(".")}`
-      : el.tagName.toLowerCase();
-    const entry = el.closest(".entry");
-    const field = el.closest(".brief-row, .fact")?.querySelector("dt")?.textContent.trim();
-    const where = [entry && `#${entry.id}`, tag, field && `"${field}"`]
-      .filter(Boolean)
-      .join(" ");
-    const breakdown = lines.map((l) => ({
-      px: l.px,
-      n: l.words.length,
-      text: l.words.join(" "),
-    }));
-    const fail = (rule, detail) =>
-      found.push({ rule, where, detail, lines: breakdown });
-
-    const mayWrap = el.hasAttribute("data-wrap");
-
-    // 1. headings and product names hold one line
-    if (el.matches(NOWRAP) && !mayWrap && lines.length > 1) {
-      fail("no-wrap", `${lines.length} lines, must hold 1`);
-    }
-
-    // 2. what is allowed to wrap must wrap evenly
-    if (mayWrap && el.dataset.wrap === "balanced" && lines.length > 1) {
-      const px = lines.map((l) => l.px);
-      const shortest = Math.min(...px);
-      const longest = Math.max(...px);
-      if (shortest < longest * BALANCE) {
-        fail(
-          "unbalanced",
-          `shortest line ${shortest}px is ${Math.round((shortest / longest) * 100)}% of the longest ${longest}px, floor ${Math.round(BALANCE * 100)}%`,
-        );
-      }
-    }
-
-    // 3. three-line cap in the scan layer and in facts values
-    // a fact's value is budgeted at two lines: the expanded card has to fit
-    // one phone screen, and a third line on a value is where it stops fitting
-    if (el.matches(".fact dd") && lines.length > 2) {
-      fail("over-three", `${lines.length} lines, a fact's value is capped at 2`);
-    } else if (el.matches(CAP) && lines.length > CAP_LINES) {
-      fail("over-three", `${lines.length} lines, cap ${CAP_LINES}`);
-    }
-
-    // 4. no orphan, and no runt either
-    if (lines.length > 1) {
-      const last = lines[lines.length - 1];
-      const prev = lines[lines.length - 2];
-      if (last.words.length === 1) {
-        fail("orphan", `"${last.words[0]}" alone on the last line`);
-      } else if (last.px < prev.px * RUNT) {
-        fail(
-          "runt",
-          `last line ${last.px}px is ${Math.round((last.px / prev.px) * 100)}% of the ${prev.px}px above it, floor ${Math.round(RUNT * 100)}%`,
-        );
-      }
-    }
-  }
-
-  return { found, deferred };
-}
-
-/* ---------- run ---------- */
-
-const puppeteer = loadPuppeteer();
-const server = EXTERNAL ? null : await serve();
-const base = EXTERNAL || `http://127.0.0.1:${server.address().port}/`;
-if (SHOTS) await mkdir(SHOTS, { recursive: true });
-
-const browser = await puppeteer.launch({
-  executablePath: findChrome(),
-  headless: true,
-  args: ["--hide-scrollbars"],
+    for (const e of errs) found.push(`console  ${e}`);
+    checked++;
+    if (found.length) { failures += found.length; for (const f of found) console.log(`FAIL  ${p} @${w}  ${f}`); }
+    await page.close();
 });
-
-let failures = 0;
-const byRule = {};
-for (const width of WIDTHS) {
-  const page = await browser.newPage();
-  await page.setViewport({ width, height: width < 500 ? 844 : 900, deviceScaleFactor: 2 });
-  await page.goto(base, { waitUntil: "networkidle0" });
-  await page.evaluate(() => document.fonts.ready);
-  await new Promise((r) => setTimeout(r, 300));
-
-  console.log(`\n=== ${width}px ===`);
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `hero-${width}.png`) });
-
-  let scan = await page.evaluate(auditPage);
-  const hits = scan.found.map((h) => ({ ...h, state: "collapsed" }));
-  const skipped = new Map(scan.deferred.map((d) => [d.where, true]));
-
-  // again with every summary open — layer 2
-  await page.evaluate(() => document.querySelector(".expand-all")?.click());
-  await new Promise((r) => setTimeout(r, 900));
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `summary-${width}.png`), fullPage: true });
-  scan = await page.evaluate(auditPage);
-  hits.push(...scan.found.map((h) => ({ ...h, state: "layer 2" })));
-  scan.deferred.forEach((d) => skipped.set(d.where, true));
-
-
-  if (!hits.length) console.log("ok    all four rules pass in every layer");
-  for (const where of skipped.keys()) {
-    console.log(`defer ${where} — still holds a placeholder, audited once it is filled`);
-  }
-  for (const h of hits) {
-    failures++;
-    byRule[h.rule] = (byRule[h.rule] || 0) + 1;
-    console.log(`FAIL  ${h.rule.padEnd(10)} ${h.where}   [${width}px, ${h.state}]`);
-    console.log(`      ${h.detail}`);
-    h.lines.forEach((l, i) =>
-      console.log(
-        `      ${String(i + 1).padStart(2)}  ${String(l.px).padStart(4)}px  ${String(l.n).padStart(2)}w  ${l.text}`,
-      ),
-    );
-  }
-  await page.close();
-}
-
-await browser.close();
-server?.close();
-
-const HOW = {
-  "no-wrap": "size the type, tighten the tracking or widen the lane so the name holds one line",
-  unbalanced: "rebalance the break, the shortest line must reach a third of the longest",
-  "over-three": "shorten the value or widen its column, this block is capped at three lines",
-  orphan: "rewrite or bind the tail so the last line carries two words or more",
-  runt: "bind the tail with non-breaking spaces, or rewrite, so the last line fills",
-};
-
-if (failures) {
-  console.log(`\n${failures} failure${failures === 1 ? "" : "s"} across ${WIDTHS.join("px, ")}px:`);
-  for (const [rule, n] of Object.entries(byRule)) {
-    console.log(`  ${String(n).padStart(3)} ${rule.padEnd(10)} ${HOW[rule]}`);
-  }
-} else {
-  console.log(
-    `\nClean at ${WIDTHS.join("px, ")}px, in both layers: no wrapped headings, ` +
-      `the hero breaks evenly, nothing over three lines where it is capped, no orphans and no runts.`,
-  );
-}
-if (SHOTS) console.log(`Screenshots in ${SHOTS}`);
+await browser.close(); site.close();
+console.log(failures ? `\n${failures} fault(s) across ${checked} renders` : `\nno orphans and no runts, no wrapped buttons, no sideways scroll, no console errors: ${checked} renders (${P.length} pages × ${W.length} widths)`);
 process.exit(failures ? 1 : 0);

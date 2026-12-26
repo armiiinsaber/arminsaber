@@ -1,636 +1,156 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armin Saber: logic to feeling</title>
-<meta name="description" content="I build products and I make music. Everything I make is plotted on one axis. Logic at the top, feeling at the bottom.">
 <meta name="robots" content="noindex, nofollow">
+<title>Armin Saber · Product, software and music</title>
+<meta name="description" content="Armin Saber is a product person who builds across software and music. Work from Wealthsimple, Rentletter and Melomaniac Studios, placed between logic and feeling.">
 <link rel="canonical" href="https://arminsaber.com/">
-<meta property="og:title" content="Armin Saber: logic to feeling">
-<meta property="og:description" content="I build products and I make music. Everything I make is plotted on one axis. Logic at the top, feeling at the bottom.">
-<meta property="og:url" content="https://arminsaber.com">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://arminsaber.com/img/og.png">
+<meta property="og:site_name" content="Armin Saber">
+<meta property="og:title" content="Armin Saber · Product, software and music">
+<meta property="og:description" content="Armin Saber is a product person who builds across software and music. Work from Wealthsimple, Rentletter and Melomaniac Studios, placed between logic and feeling.">
+<meta property="og:url" content="https://arminsaber.com/">
+<meta property="og:image" content="https://arminsaber.com/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An axis from logic (indigo) to feeling (chartreuse) with seven projects plotted along it. Armin Saber, arminsaber.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Armin Saber: logic to feeling">
-<meta name="twitter:description" content="I build products and I make music. Everything I make is plotted on one axis. Logic at the top, feeling at the bottom.">
-<meta name="twitter:image" content="https://arminsaber.com/img/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0C'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%236D7DFF'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%23C8FA4B'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,575&family=Instrument+Sans:wght@400&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<noscript>
-<style>
-  .entry-sum { grid-template-rows: 1fr !important; }
-  .entry-sum-inner { content-visibility: visible !important; display: block !important; }
-  .brief-row { opacity: 1 !important; transform: none !important; }
-  .plot-readout, .entries-tools { display: none; }
-</style>
-</noscript>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<noscript><style>img[data-src] { display: none; }</style></noscript>
 </head>
-<body>
-
-<div class="edge" aria-hidden="true"></div>
-<div class="lip" aria-hidden="true" data-lip><img src="img/art/lip.png" alt="" decoding="async"></div>
-<div class="grain" aria-hidden="true"></div>
-
-
-<header class="ribbon" aria-label="Spectrum position">
-  <span class="ribbon-label ribbon-label--logic" aria-hidden="true">Logic</span>
-  <div class="ribbon-track" id="ribbon-track">
-    <span class="ribbon-line" aria-hidden="true"></span>
-    <!-- ticks injected from [data-t] sections -->
-    <span class="ribbon-thumb" id="ribbon-thumb" aria-hidden="true"></span>
-  </div>
-  <span class="ribbon-label ribbon-label--feel" aria-hidden="true">Feeling</span>
+<body style="--t:0.5">
+<a class="btn btn-primary skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a class="brand" href="/" aria-current="page">Armin Saber</a>
+<nav class="btn-row" aria-label="Site">
+<a class="btn" href="#work">Work</a>
+<a class="btn btn-primary" href="#contact">Contact</a>
+</nav>
 </header>
+<main id="main">
+<section class="hero wrap">
+<h1 class="display">Armin Saber</h1>
+<p class="lede">I'm a product person who builds across software and music.</p>
+<div class="spectrum" aria-label="Every project, placed between logic and feeling">
+<div class="sp-poles"><span class="sp-pole sp-pole-l">Logic</span><span class="sp-pole sp-pole-r">Feeling</span></div>
+<div class="sp-stage"><canvas class="sp-line" aria-hidden="true"></canvas><ol class="sp-nodes">
+<li style="--t:0.06"><a class="sp-node" href="/wealthsimple/" aria-label="Wealthsimple: Growth, 2024 to present. I proposed and built the agent that triages Jira tickets."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">Wealthsimple</span></a></li>
+<li style="--t:0.2"><a class="sp-node" href="/rentletter/" aria-label="Rentletter: My company. Rental application software for realtors and property managers in Canada."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">Rentletter</span></a></li>
+<li style="--t:0.34"><a class="sp-node" href="/deka/" aria-label="Deka: A planner that works in 10 days at a time, because a week is too short."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">Deka</span></a></li>
+<li style="--t:0.44"><a class="sp-node" href="/noted/" aria-label="Noted: Voice notes for reviewing mixes, saved onto the waveform."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">Noted</span></a></li>
+<li style="--t:0.56"><a class="sp-node" href="/taste-shape/" aria-label="Taste Shape: A year of listening, turned into one printable 3D object."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">Taste Shape</span></a></li>
+<li style="--t:0.68"><a class="sp-node" href="/echoes/" aria-label="Echoes: You keep every photo but never the song. Echoes saves a song to the place you heard it."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">Echoes</span></a></li>
+<li style="--t:0.85"><a class="sp-node" href="/brand-and-installation/" aria-label="Brand and installation work: Original music for brands and fashion shows, and a room built from children's voices."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">Brand work</span></a></li>
+<li style="--t:0.95"><a class="sp-node" href="/melomania/" aria-label="MELOMANIA: My live series in Toronto, and the label for my own music."><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">MELOMANIA</span></a></li>
+</ol></div>
+<div class="sp-panels" aria-live="polite">
+<div class="sp-panel" style="--t:0.06">
+<div><p class="sp-read"><span>Logic 94</span><i></i><span>Feeling 6</span></p>
+<h2 class="display">Wealthsimple</h2>
+<p class="sp-line-copy">Growth, 2024 to present. I proposed and built the agent that triages Jira tickets.</p></div>
+<a class="btn btn-primary" href="/wealthsimple/">Open Wealthsimple<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="sp-panel" style="--t:0.2">
+<div><p class="sp-read"><span>Logic 80</span><i></i><span>Feeling 20</span></p>
+<h2 class="display">Rentletter</h2>
+<p class="sp-line-copy">My company. Rental application software for realtors and property managers in Canada.</p></div>
+<a class="btn btn-primary" href="/rentletter/">Open Rentletter<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="sp-panel" style="--t:0.34">
+<div><p class="sp-read"><span>Logic 66</span><i></i><span>Feeling 34</span></p>
+<h2 class="display">Deka</h2>
+<p class="sp-line-copy">A planner that works in 10 days at a time, because a week is too short.</p></div>
+<a class="btn btn-primary" href="/deka/">Open Deka<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="sp-panel" style="--t:0.44">
+<div><p class="sp-read"><span>Logic 56</span><i></i><span>Feeling 44</span></p>
+<h2 class="display">Noted</h2>
+<p class="sp-line-copy">Voice notes for reviewing mixes, saved onto the waveform.</p></div>
+<a class="btn btn-primary" href="/noted/">Open Noted<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="sp-panel" style="--t:0.56">
+<div><p class="sp-read"><span>Logic 44</span><i></i><span>Feeling 56</span></p>
+<h2 class="display">Taste Shape</h2>
+<p class="sp-line-copy">A year of listening, turned into one printable 3D object.</p></div>
+<a class="btn btn-primary" href="/taste-shape/">Open Taste Shape<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="sp-panel" style="--t:0.68">
+<div><p class="sp-read"><span>Logic 32</span><i></i><span>Feeling 68</span></p>
+<h2 class="display">Echoes</h2>
+<p class="sp-line-copy">You keep every photo but never the song. Echoes saves a song to the place you heard it.</p></div>
+<a class="btn btn-primary" href="/echoes/">Open Echoes<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="sp-panel" style="--t:0.85">
+<div><p class="sp-read"><span>Logic 15</span><i></i><span>Feeling 85</span></p>
+<h2 class="display">Brand and installation work</h2>
+<p class="sp-line-copy">Original music for brands and fashion shows, and a room built from children's voices.</p></div>
+<a class="btn btn-primary" href="/brand-and-installation/">Open Brand work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="sp-panel" style="--t:0.95">
+<div><p class="sp-read"><span>Logic 5</span><i></i><span>Feeling 95</span></p>
+<h2 class="display">MELOMANIA</h2>
+<p class="sp-line-copy">My live series in Toronto, and the label for my own music.</p></div>
+<a class="btn btn-primary" href="/melomania/">Open MELOMANIA<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+</div>
+</div>
+</section>
 
-<main id="top">
+<section class="band wrap" aria-labelledby="results-h">
+<div class="band-head"><h2 class="display" id="results-h">Results</h2><p class="small">All four are from my work at Wealthsimple.</p></div>
+<div class="results">
+<div class="result"><p class="num">85%</p><p>of tickets closed or routed by my triage agent, with none sent back</p></div>
+<div class="result"><p class="num">66<small> to </small>88%</p><p>card activation after the window moved from two weeks to four</p></div>
+<div class="result"><p class="num">700<small> to </small>1,200</p><p>cheque deposits a day, read from images at 95% accuracy</p></div>
+<div class="result"><p class="num">35%</p><p>household growth from the team whose referral funnel I owned</p></div>
+</div>
+<div class="btn-row" style="margin-top:28px"><a class="btn btn-primary" href="/wealthsimple/">How I got them<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</section>
 
-  <section class="hero" id="hero">
-    <nav class="hero-contact" aria-label="Contact">
-      <a class="mono" href="mailto:armin@melomaniacstudios.com">Email</a>
-      <a class="mono" href="https://www.linkedin.com/in/armin-saber-6b3b82190/" target="_blank" rel="noopener">LinkedIn</a>
-    </nav>
-    <div class="hero-copy"><h1 class="display hero-headline" data-wrap="balanced">everything i make sits somewhere between <span class="nowrap"><em class="w-logic">logic</em> and <em class="w-feel">feeling</em></span></h1>
+<section class="band wrap" id="work" aria-labelledby="work-h" style="padding-top:0">
+<div class="band-head"><h2 class="display" id="work-h">All work, from logic to feeling</h2></div>
+<div class="group">
+<div class="group-head"><h3>Wealthsimple</h3><span class="small">Growth, 2024 to present</span></div>
+<div class="row" style="--t:0.06"><span class="row-pos" aria-hidden="true"></span><h4>Wealthsimple</h4><p>Growth, 2024 to present. I proposed and built the agent that triages Jira tickets.</p><a class="btn" href="/wealthsimple/" aria-label="Open Wealthsimple">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div>
+<div class="group">
+<div class="group-head"><h3>Rentletter</h3><span class="small">My company</span></div>
+<div class="row" style="--t:0.2"><span class="row-pos" aria-hidden="true"></span><h4>Rentletter</h4><p>My company. Rental application software for realtors and property managers in Canada.</p><a class="btn" href="/rentletter/" aria-label="Open Rentletter">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div>
+<div class="group">
+<div class="group-head"><h3>Melomaniac Studios</h3><span class="small">My studio since 2018</span><p>Melomaniac Labs is its music technology arm. The studio also makes music for brands and runs my live series and label.</p></div>
+<div class="row" style="--t:0.34"><span class="row-pos" aria-hidden="true"></span><h4>Deka</h4><p>A planner that works in 10 days at a time, because a week is too short.</p><a class="btn" href="/deka/" aria-label="Open Deka">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="row" style="--t:0.44"><span class="row-pos" aria-hidden="true"></span><h4>Noted</h4><p>Voice notes for reviewing mixes, saved onto the waveform.</p><a class="btn" href="/noted/" aria-label="Open Noted">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="row" style="--t:0.56"><span class="row-pos" aria-hidden="true"></span><h4>Taste Shape</h4><p>A year of listening, turned into one printable 3D object.</p><a class="btn" href="/taste-shape/" aria-label="Open Taste Shape">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="row" style="--t:0.68"><span class="row-pos" aria-hidden="true"></span><h4>Echoes</h4><p>You keep every photo but never the song. Echoes saves a song to the place you heard it.</p><a class="btn" href="/echoes/" aria-label="Open Echoes">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="row-line"><p>Manifold turns any audio into a reactive 3D sculpture.</p><a class="btn" href="https://melomaniacstudios.com/#manifold" target="_blank" rel="noopener">Open Manifold<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 11.500 11.500 4.500M5.500 4.500h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="row" style="--t:0.85"><span class="row-pos" aria-hidden="true"></span><h4>Brand and installation work</h4><p>Original music for brands and fashion shows, and a room built from children's voices.</p><a class="btn" href="/brand-and-installation/" aria-label="Open Brand and installation work">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="row" style="--t:0.95"><span class="row-pos" aria-hidden="true"></span><h4>MELOMANIA</h4><p>My live series in Toronto, and the label for my own music.</p><a class="btn" href="/melomania/" aria-label="Open MELOMANIA">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div>
+</section>
 
-    </div>
-    <figure class="hero-portrait" aria-hidden="true" data-focus="43.36 25.39" data-lip-width="6.24">
-      <img src="img/art/portrait-hero.webp" alt="" width="1122" height="1402" decoding="async" fetchpriority="high">
-    </figure>
+<section class="band wrap" aria-labelledby="earlier-h" style="padding-top:0">
+<div class="earlier">
+<div><p class="eyebrow">Earlier work</p><h2 class="display" id="earlier-h" style="margin-top:10px">Pahk Solutions</h2><p class="small" style="margin-top:10px">2022 to 2024</p></div>
+<div class="stack"><p class="lede">A sustainability startup I joined as the fourth hire during undergrad. I was its product manager and business development lead.</p><p>Clients included J&amp;J, Honda and the cities of Guelph, Brampton and Toronto. I closed Guelph and Brampton myself.</p><p>To map Guelph, I used a biology tool built for measuring cell density to calculate bike lane and sidewalk density. It saved the team thousands of dollars and months of mapping.</p></div>
+</div>
+</section>
 
-    <div class="plot">
-      <div class="plot-axis" role="group" aria-label="Seven projects plotted from logic to feeling">
-        <span class="plot-line" aria-hidden="true"></span>
-        <button class="plot-dot" type="button" style="--pt:0.06" data-target="rentletter" data-n="01" aria-label="Rentletter: SaaS, screening and leads"></button>
-        <button class="plot-dot" type="button" style="--pt:0.20" data-target="easymonee" data-n="02" aria-label="easymonee: personal tooling, markets"></button>
-        <button class="plot-dot" type="button" style="--pt:0.38" data-target="klenz" data-n="03" aria-label="Klenz: wellness, Strava-wired"></button>
-        <button class="plot-dot" type="button" style="--pt:0.50" data-target="melomaniac-studios" data-n="04" aria-label="Melomaniac Studios: studio, Labs"></button>
-        <button class="plot-dot" type="button" style="--pt:0.60" data-target="echoes" data-n="05" aria-label="Echoes: consumer, music memory"></button>
-        <button class="plot-dot" type="button" style="--pt:0.80" data-target="melomania" data-n="06" aria-label="MELOMANIA: live series, Toronto"></button>
-        <button class="plot-dot" type="button" style="--pt:0.95" data-target="live-sets" data-n="07" aria-label="Live sets: performance, original"></button>
-      </div>
-      <div class="plot-scale" aria-hidden="true">
-        <span class="mono plot-pole plot-pole--logic">Logic</span>
-        <span class="mono plot-pole plot-pole--feel">Feeling</span>
-      </div>
-      <p class="plot-readout mono" aria-live="polite">Pick a point to jump</p>
-    </div>
-  </section>
-
-  <section class="entries" aria-label="Projects">
-
-    <div class="entries-tools">
-      <button class="expand-all mono" type="button" aria-pressed="false"><span class="xa-label">Expand all</span> <span class="tgl" aria-hidden="true">+</span></button>
-    </div>
-
-    <article class="entry entry--major" id="rentletter" data-t="0.06" data-name="Rentletter" data-cat="SaaS · screening and leads">
-      <div class="entry-head">
-        <span style="--pt:0.06" class="mark mark--rentletter" data-focus="49.9 44.6" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="rl0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.787"/><stop offset="33.28%" stop-color="currentColor" stop-opacity="0.512"/><stop offset="65.52%" stop-color="currentColor" stop-opacity="0.166"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="rl1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.519"/><stop offset="33.28%" stop-color="currentColor" stop-opacity="0.338"/><stop offset="65.52%" stop-color="currentColor" stop-opacity="0.11"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="rl2"><stop offset="0%" stop-color="currentColor" stop-opacity="0.362"/><stop offset="33.28%" stop-color="currentColor" stop-opacity="0.235"/><stop offset="65.52%" stop-color="currentColor" stop-opacity="0.077"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><g class="m-lift"><ellipse cx="24" cy="15" rx="14.5" ry="4.2" fill="url(#rl0)"/></g><ellipse cx="24" cy="24" rx="14.5" ry="4.2" fill="url(#rl1)"/><ellipse cx="24" cy="33" rx="14.5" ry="4.2" fill="url(#rl2)"/></svg></span>
-        <div class="entry-meta">
-          <p class="mono entry-pos">01 / Logic</p>
-          <span class="entry-axis" aria-hidden="true"><i style="--pt:0.06"></i></span>
-          <!-- held out of the scan row (layer 1), copy preserved and still
-               carried by the article's data-cat for the hero readout:
-          <p class="mono entry-cat">SaaS · screening and leads</p> -->
-        </div>
-        <div class="entry-main">
-          <h2 class="display entry-name">Rentletter</h2>
-          <div class="entry-line">
-            <p class="entry-desc">AI application sorter and lead generator for realtors</p>
-            <span class="entry-status mono">Active</span>
-            <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="rentletter-sum" aria-label="Rentletter summary"><span class="tgl" aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="entry-sum" id="rentletter-sum">
-        <div class="entry-sum-inner" hidden="until-found">
-          <div class="sum">
-            <p class="sum-lede">Software for rental realtors in Ontario and BC. It sorts applications with AI, and the strong applicants who lost the unit become leads. A realtor will tolerate a tool, but a tenant abandons anything that asks them to learn. So it has to be obvious on first contact, on a phone, to&nbsp;a&nbsp;stranger.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">How it went</dt><dd>Free on purpose, realtors join weekly</dd></div>
-              <div class="fact"><dt class="mono">Version</dt><dd>Fourth, every change from a realtor</dd></div>
-              <div class="fact"><dt class="mono">Open question</dt><dd>Market entry, which slice first</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd><a class="entry-link mono" href="https://rentletter.ca" target="_blank" rel="noopener">rentletter.ca&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-          <div class="sum">
-          -->
-          <!-- earlier ledes, held out of display, copy preserved:
-              <p class="sum-lede">Software for rental realtors in Ontario and BC, the paperwork end of leasing made routine. I wanted to build in real estate before I knew what.</p>
-              <p class="sum-lede">Software for rental realtors in Ontario and BC that sorts applications with AI and keeps the paperwork end of leasing routine. Ten people apply and one gets the unit, so the strong applicants who lost stay in the realtor&rsquo;s pipeline as leads, already screened and still looking.</p>
-              <p class="sum-lede">Software for rental realtors in Ontario and BC. It sorts applications with AI, then keeps the strong applicants who lost the unit in the realtor&rsquo;s pipeline as leads.</p>
-            -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-            <p class="sum-lede">Software for rental realtors in Ontario and BC. It sorts applications with AI, and the strong applicants who lost the unit become leads.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>Rental realtors</dd></div>
-              <div class="fact"><dt class="mono">Stage</dt><dd>Free and pre-revenue</dd></div>
-              <div class="fact"><dt class="mono">Outcome</dt><dd>Realtors join weekly</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd><a class="entry-link mono" href="https://rentletter.ca" target="_blank" rel="noopener">rentletter.ca&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <div class="entry-more">
-            <button class="more-toggle mono" type="button" aria-expanded="false" aria-controls="rentletter-brief"><span class="more-label">Full brief</span> <span class="tgl" aria-hidden="true">+</span></button>
-            <div class="more-panel" id="rentletter-brief">
-              <div class="more-panel-inner" hidden="until-found">
-              <dl class="brief">
-                <div class="brief-row"><dt class="mono">Why I built it</dt><dd>I wanted to build in real estate before I knew what. This is the fourth version, and every change came from a realtor conversation, not a hunch. The product I planned and the product they use share almost nothing, which is the point.</dd></div>
-                <div class="brief-row"><dt class="mono">Who it&rsquo;s for</dt><dd>Rental realtors, plus the landlords and tenants on the other side of every application. A realtor will tolerate a tool, but a tenant abandons anything that asks them to learn. So it has to be obvious on first contact, on a phone, to a stranger.</dd></div>
-                <div class="brief-row"><dt class="mono">How it went</dt><dd>Free and pre-revenue, deliberately. The goal is onboarding, not billing. New realtors join weekly, early users stay, and that is the only metric I trust.</dd></div>
-                <div class="brief-row"><dt class="mono">What blocked it</dt><dd>Nothing technical. The open question is market entry: which slice to go at first, and how. I would rather solve that with conversations than a guess.</dd></div>
-                <div class="brief-row"><dt class="mono">Where it stands</dt><dd>Active, and where most of my time goes. So far, so good.</dd></div>
-              </dl>
-              </div>
-            </div>
-          </div>
-          -->
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="easymonee" data-t="0.20" data-name="easymonee" data-cat="Personal tooling · markets">
-      <div class="entry-head">
-        <span style="--pt:0.2" class="mark mark--easymonee" data-focus="46.6 53.7" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="em0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.227"/><stop offset="31.6%" stop-color="currentColor" stop-opacity="0.146"/><stop offset="64.4%" stop-color="currentColor" stop-opacity="0.048"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="em1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.289"/><stop offset="31.6%" stop-color="currentColor" stop-opacity="0.186"/><stop offset="64.4%" stop-color="currentColor" stop-opacity="0.061"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="em2"><stop offset="0%" stop-color="currentColor" stop-opacity="0.351"/><stop offset="31.6%" stop-color="currentColor" stop-opacity="0.226"/><stop offset="64.4%" stop-color="currentColor" stop-opacity="0.074"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="em3"><stop offset="0%" stop-color="currentColor" stop-opacity="0.413"/><stop offset="31.6%" stop-color="currentColor" stop-opacity="0.265"/><stop offset="64.4%" stop-color="currentColor" stop-opacity="0.087"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 V40 H40" stroke-width="9.248" stroke-opacity="0.029"/><path d="M8 8 V40 H40" stroke-width="5.712" stroke-opacity="0.054"/><path d="M8 8 V40 H40" stroke-width="3.4" stroke-opacity="0.1"/></g><ellipse cx="14" cy="34" rx="5.0" ry="5.0" fill="url(#em0)"/><ellipse cx="21" cy="27.5" rx="5.6" ry="5.6" fill="url(#em1)"/><ellipse cx="28" cy="20.5" rx="6.4" ry="6.4" fill="url(#em2)"/><g class="m-peak"><ellipse cx="35" cy="13.5" rx="7.6" ry="7.6" fill="url(#em3)"/></g></svg></span>
-        <div class="entry-meta">
-          <p class="mono entry-pos">02 / Logic</p>
-          <span class="entry-axis" aria-hidden="true"><i style="--pt:0.20"></i></span>
-          <!-- held out of the scan row (layer 1), copy preserved and still
-               carried by the article's data-cat for the hero readout:
-          <p class="mono entry-cat">Personal tooling · markets</p> -->
-        </div>
-        <div class="entry-main">
-          <h2 class="display entry-name">easymonee</h2>
-          <div class="entry-line">
-            <p class="entry-desc">Stock research dashboard with AI chat</p>
-            <span class="entry-status mono">In testing</span>
-            <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="easymonee-sum" aria-label="easymonee summary"><span class="tgl" aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="entry-sum" id="easymonee-sum">
-        <div class="entry-sum-inner" hidden="until-found">
-          <div class="sum">
-            <p class="sum-lede">A stock research and monitoring dashboard with an AI chat at the centre. Asymmetric bets: risk a couple hundred, make a couple thousand, one hit pays for nine misses. Nothing I could buy found those candidates ahead of the market, so I built it. The name is ridiculous on purpose, it was never&nbsp;for&nbsp;sale.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>Me, and that is the whole user research</dd></div>
-              <!-- held for space, the status chip already reads In testing: <div class="fact"><dt class="mono">How it went</dt><dd>In testing, in daily use</dd></div> -->
-              <div class="fact"><dt class="mono">Open question</dt><dd>Unpriced, or priced and rejected</dd></div>
-              <div class="fact fact--link fact--wide-sm"><dt class="mono">Live at</dt><dd><a class="entry-link mono" href="https://easymonee.onrender.com" target="_blank" rel="noopener">easymonee.onrender.com&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-          <div class="sum">
-            <p class="sum-lede">A stock research and monitoring dashboard with an AI chat at the centre. Nothing I could buy found asymmetric bets ahead of the market, so I built it.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>Me, and that is the whole user research</dd></div>
-              <div class="fact"><dt class="mono">Stage</dt><dd>In testing</dd></div>
-              <div class="fact"><dt class="mono">Outcome</dt><dd>In daily use</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd>
-          -->
-          <!-- TODO(armin): restore https://easymonee.com once the custom domain is attached to the Render service -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-                  <a class="entry-link mono" href="https://easymonee.onrender.com" target="_blank" rel="noopener">easymonee.onrender.com&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <div class="entry-more">
-            <button class="more-toggle mono" type="button" aria-expanded="false" aria-controls="easymonee-brief"><span class="more-label">Full brief</span> <span class="tgl" aria-hidden="true">+</span></button>
-            <div class="more-panel" id="easymonee-brief">
-              <div class="more-panel-inner" hidden="until-found">
-          -->
-          <!-- held out of display (de-templating), copy preserved:
-                <div class="brief-row"><dt class="mono">How it went</dt><dd>It runs, it&rsquo;s in daily use, and it surfaces things I would not have found by reading. I&rsquo;m treating this as the testing phase and not claiming more than that — the sample is small, and I&rsquo;d rather be honest about that than impressive about it.</dd></div>
-                -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-              <dl class="brief">
-                <div class="brief-row"><dt class="mono">Why I built it</dt><dd>Asymmetric bets: risk a couple hundred, make a couple thousand, one hit pays for nine misses. Nothing I could buy found those candidates ahead of the market, so I built it. The name is ridiculous on purpose, it was never for sale.</dd></div>
-                <div class="brief-row"><dt class="mono">Who it&rsquo;s for</dt><dd>Me. That&rsquo;s the whole user research. Building for one user means no onboarding, no persuasion, and features that earn their place on a Tuesday.</dd></div>
-          -->
-          <!-- held out of display (de-templating), copy preserved:
-                <div class="brief-row"><dt class="mono">How it went</dt><dd>It runs, it&rsquo;s in daily use, and it surfaces things I would not have found by reading. I&rsquo;m treating this as the testing phase and not claiming more than that — the sample is small, and I&rsquo;d rather be honest about that than impressive about it.</dd></div>
-                -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-                <div class="brief-row"><dt class="mono">What blocked it</dt><dd>Nothing external. The hard part is judgment: separating what the market hasn&rsquo;t priced from what it has priced and rejected. Still an open problem.</dd></div>
-                <div class="brief-row"><dt class="mono">Where it stands</dt><dd>Active, in testing, and mine.</dd></div>
-              </dl>
-              </div>
-            </div>
-          </div>
-          -->
-        </div>
-      </div>
-    </article>
-
-    <article class="entry entry--minor" id="klenz" data-t="0.38" data-name="Klenz" data-cat="Wellness · Strava-wired">
-      <div class="entry-head">
-        <span style="--pt:0.38" class="mark mark--klenz" data-focus="47.3 52.6" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="kz0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.386"/><stop offset="29.44%" stop-color="currentColor" stop-opacity="0.243"/><stop offset="62.96%" stop-color="currentColor" stop-opacity="0.081"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="kz1"><stop offset="0%" stop-color="currentColor" stop-opacity="0"/><stop offset="33.44%" stop-color="currentColor" stop-opacity="0.076"/><stop offset="56.48%" stop-color="currentColor" stop-opacity="0.33"/><stop offset="81.8%" stop-color="currentColor" stop-opacity="0.095"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><ellipse cx="24" cy="24" rx="8.5" ry="8.5" fill="url(#kz0)"/><ellipse cx="24" cy="24" rx="16" ry="16" fill="url(#kz1)"/><g class="m-open" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M40.9 17.8 A18 18 0 1 1 27.1 6.3" stroke-width="10.227" stroke-opacity="0.05"/><path d="M40.9 17.8 A18 18 0 1 1 27.1 6.3" stroke-width="6.317" stroke-opacity="0.092"/><path d="M40.9 17.8 A18 18 0 1 1 27.1 6.3" stroke-width="3.76" stroke-opacity="0.167"/></g></svg></span>
-        <div class="entry-meta">
-          <p class="mono entry-pos">03 / Mixed</p>
-          <span class="entry-axis" aria-hidden="true"><i style="--pt:0.38"></i></span>
-          <!-- held out of the scan row (layer 1), copy preserved and still
-               carried by the article's data-cat for the hero readout:
-          <p class="mono entry-cat">Wellness · Strava-wired</p> -->
-        </div>
-        <div class="entry-main">
-          <h2 class="display entry-name">Klenz</h2>
-          <div class="entry-line">
-            <p class="entry-desc">Shared health tracker for friends</p>
-            <span class="entry-status mono">Live</span>
-            <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="klenz-sum" aria-label="Klenz summary"><span class="tgl" aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="entry-sum" id="klenz-sum">
-        <div class="entry-sum-inner" hidden="until-found">
-          <div class="sum">
-            <p class="sum-lede">A shared health tracker for me and a few friends. General-purpose wellness apps track everything except the running, sleep and habits we cared about. First thing I built for others, and even a few real users change the work. It got used, which is the&nbsp;only&nbsp;bar.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>Me and a small circle of friends</dd></div>
-              <div class="fact"><dt class="mono">How it went</dt><dd>Still on it, deliberately small</dd></div>
-              <div class="fact"><dt class="mono">Wired to</dt><dd>Strava now, WHOOP sleep next</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd><!-- TODO(armin): restore https://klenzapp.com once the domain clears Namecheap WHOIS verification -->
-                  <a class="entry-link mono" href="https://klenz.vercel.app" target="_blank" rel="noopener">klenz.vercel.app&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-          <div class="sum">
-          -->
-          <!-- shortened for layer 2, previous lede preserved:
-              <p class="sum-lede">A shared health tracker for me and a few friends: running, sleep, supplements, habits, in one place. General-purpose wellness apps track everything except what we actually cared about.</p>
-            -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-            <p class="sum-lede">A shared health tracker for me and a few friends. General-purpose wellness apps track everything except the running, sleep and habits we cared about.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Stage</dt><dd>Deliberately small</dd></div>
-              <div class="fact"><dt class="mono">Outcome</dt><dd>Wired to Strava</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd>
-          -->
-          <!-- TODO(armin): restore https://klenzapp.com once the domain clears Namecheap WHOIS verification -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-                  <a class="entry-link mono" href="https://klenz.vercel.app" target="_blank" rel="noopener">klenz.vercel.app&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          -->
-          <!-- held out of display (de-templating), copy preserved:
-            <div class="brief-row"><dt class="mono">Why I built it</dt><dd>Me and a few close friends wanted one place for the specific things we were each trying to hold ourselves to — running goals, sleep, supplements, habits we wanted to build and habits we wanted to drop. I did no market research and never looked for an existing app, because it genuinely didn&rsquo;t matter whether one existed. We knew exactly what we cared about tracking, and general-purpose wellness apps track everything except that.</dd></div>
-            <div class="brief-row"><dt class="mono">What blocked it</dt><dd>Nothing. It&rsquo;s small on purpose, and I&rsquo;ve resisted every temptation to widen it into a real wellness product — the moment it tries to serve everyone it stops serving us.</dd></div>
-            <div class="brief-row"><dt class="mono">Where it stands</dt><dd>In use, still being improved, still deliberately small.</dd></div>
-          -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-          <dl class="brief brief--flat">
-            <div class="brief-row"><dt class="mono">Who it&rsquo;s for</dt><dd>Me and a small circle of friends. Anyone can open it, but no one else was ever in mind. First thing I built for others, and even a few real users change the work.</dd></div>
-            <div class="brief-row"><dt class="mono">How it went</dt><dd>It got used, which is the only bar. We&rsquo;re still on it, and Strava feeds the running data automatically. WHOOP sleep is next.</dd></div>
-          </dl>
-          -->
-        </div>
-      </div>
-    </article>
-
-    <article class="entry entry--major" id="melomaniac-studios" data-t="0.50" data-name="Melomaniac Studios" data-cat="Studio · Labs">
-      <div class="entry-head">
-        <span style="--pt:0.5" class="mark mark--studio" data-focus="50 59.2" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="st0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.066"/><stop offset="28.0%" stop-color="currentColor" stop-opacity="0.041"/><stop offset="62.0%" stop-color="currentColor" stop-opacity="0.014"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><ellipse cx="24" cy="29" rx="14" ry="12" fill="url(#st0)"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 41 V24 A13 13 0 0 1 37 24 V41" stroke-width="10.88" stroke-opacity="0.02"/><path d="M11 41 V24 A13 13 0 0 1 37 24 V41" stroke-width="6.72" stroke-opacity="0.036"/><path d="M11 41 V24 A13 13 0 0 1 37 24 V41" stroke-width="4.0" stroke-opacity="0.065"/></g><g class="m-wave" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 33 C9 29.5 13 36 18 32.8 S27 29.6 31 33 S40 35.6 44 31.8" stroke-width="10.88" stroke-opacity="0.016"/><path d="M4 33 C9 29.5 13 36 18 32.8 S27 29.6 31 33 S40 35.6 44 31.8" stroke-width="6.72" stroke-opacity="0.03"/><path d="M4 33 C9 29.5 13 36 18 32.8 S27 29.6 31 33 S40 35.6 44 31.8" stroke-width="4.0" stroke-opacity="0.053"/></g></svg></span>
-        <div class="entry-meta">
-          <p class="mono entry-pos">04 / Mixed</p>
-          <span class="entry-axis" aria-hidden="true"><i style="--pt:0.50"></i></span>
-          <!-- held out of the scan row (layer 1), copy preserved and still
-               carried by the article's data-cat for the hero readout:
-          <p class="mono entry-cat">Studio · Labs</p> -->
-        </div>
-        <div class="entry-main">
-          <h2 class="display entry-name">Melomaniac Studios</h2>
-          <div class="entry-line">
-            <p class="entry-desc">My label, a house for sound</p>
-            <span class="entry-status mono">Live</span>
-            <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="melomaniac-studios-sum" aria-label="Melomaniac Studios summary"><span class="tgl" aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="entry-sum" id="melomaniac-studios-sum">
-        <div class="entry-sum-inner" hidden="until-found">
-          <div class="sum">
-            <p class="sum-lede">My label, and a house for sound. I want to make music for creative brands, and they hire studios, not SoundCloud links. So I built the studio, and now it holds my music technology too. Taken seriously by a few specific people, not liked by a general many.</p>
-            <dl class="sum-facts">
-              <!-- held for space, the paragraph says it: <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>Creative brands</dd></div> -->
-              <!-- held for space, the Labs line below and the paragraph both say it: <div class="fact"><dt class="mono">How it went</dt><dd>Further than planned, now with Labs</dd></div> -->
-              <div class="fact fact--wide-sm"><dt class="mono">Open question</dt><dd>Which products deserve to stay alive</dd></div>
-              <div class="fact fact--link fact--wide-sm"><dt class="mono">Live at</dt><dd><a class="entry-link mono" href="https://melomaniacstudios.com" target="_blank" rel="noopener">melomaniacstudios.com&thinsp;&#8599;</a></dd></div>
-            </dl>
-            <p class="sum-labs">
-              <span class="mono sum-labs-label">Labs</span>
-              <a class="display sum-labs-name" href="https://melomaniacstudios.com/#manifold" target="_blank" rel="noopener">Manifold<span class="ext" aria-hidden="true">&#8599;</span></a>
-              <a class="display sum-labs-name" href="https://melomaniacstudios.com/#frequency" target="_blank" rel="noopener">Frequency<span class="ext" aria-hidden="true">&#8599;</span></a>
-              <a class="display sum-labs-name" href="https://notedbymm.com" target="_blank" rel="noopener">noted 1.0<span class="ext" aria-hidden="true">&#8599;</span></a>
-            </p>
-          </div>
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-          <div class="sum">
-          -->
-          <!-- shortened for layer 2, previous lede preserved:
-              <p class="sum-lede">My label, and a house for sound. I want to make music for high-end creative brands, and those brands hire studios, not SoundCloud links.</p>
-            -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-            <p class="sum-lede">My label, and a house for sound. I want to make music for creative brands, and they hire studios, not SoundCloud links.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>Creative brands</dd></div>
-              <div class="fact"><dt class="mono">Stage</dt><dd>Live, plus Labs</dd></div>
-              <div class="fact"><dt class="mono">Outcome</dt><dd>Three instruments</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd><a class="entry-link mono" href="https://melomaniacstudios.com" target="_blank" rel="noopener">melomaniacstudios.com&thinsp;&#8599;</a></dd></div>
-            </dl>
-            <p class="sum-labs">
-              <span class="mono sum-labs-label">Labs</span>
-              <a class="display sum-labs-name" href="https://melomaniacstudios.com/#manifold" target="_blank" rel="noopener">Manifold<span class="ext" aria-hidden="true">&#8599;</span></a>
-              <a class="display sum-labs-name" href="https://melomaniacstudios.com/#frequency" target="_blank" rel="noopener">Frequency<span class="ext" aria-hidden="true">&#8599;</span></a>
-              <a class="display sum-labs-name" href="https://notedbymm.com" target="_blank" rel="noopener">noted 1.0<span class="ext" aria-hidden="true">&#8599;</span></a>
-            </p>
-          </div>
-          <div class="entry-more">
-            <button class="more-toggle mono" type="button" aria-expanded="false" aria-controls="melomaniac-studios-brief"><span class="more-label">Full brief</span> <span class="tgl" aria-hidden="true">+</span></button>
-            <div class="more-panel" id="melomaniac-studios-brief">
-              <div class="more-panel-inner" hidden="until-found">
-              <div class="labs">
-                <p class="mono labs-eyebrow">Labs, the newest wing of the house.</p>
-                <p class="labs-note">Where the house experiments. Instruments we wished existed, so we built them. Everything is live, made in-house, and more join as they&rsquo;re ready.</p>
-                <ul class="labs-list" role="list">
-                  <li class="labs-row">
-                    <div class="labs-copy">
-                      <h3 class="display labs-name">Manifold</h3>
-                      <p class="labs-line">Your music, made visible.</p>
-                      <a class="entry-link mono" href="https://melomaniacstudios.com/#manifold" target="_blank" rel="noopener">Launch&thinsp;&#8599;</a>
-                    </div>
-                    <span style="--pt:0.5" class="mark mark--manifold" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="mf0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.535"/><stop offset="28.0%" stop-color="currentColor" stop-opacity="0.333"/><stop offset="62.0%" stop-color="currentColor" stop-opacity="0.113"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><ellipse cx="24" cy="24" rx="13" ry="13" fill="url(#mf0)"/><g class="m-eq" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 24 A10.5 3.4 0 0 0 34.5 24 A10.5 3.4 0 0 0 13.5 24" stroke-width="10.88" stroke-opacity="0.062"/><path d="M13.5 24 A10.5 3.4 0 0 0 34.5 24 A10.5 3.4 0 0 0 13.5 24" stroke-width="6.72" stroke-opacity="0.112"/><path d="M13.5 24 A10.5 3.4 0 0 0 34.5 24 A10.5 3.4 0 0 0 13.5 24" stroke-width="4.0" stroke-opacity="0.201"/></g></svg></span>
-                  </li>
-                  <li class="labs-row">
-                    <div class="labs-copy">
-                      <h3 class="display labs-name">Frequency</h3>
-                      <p class="labs-line">Find yours in four questions.</p>
-                      <a class="entry-link mono" href="https://melomaniacstudios.com/#frequency" target="_blank" rel="noopener">Find yours&thinsp;&#8599;</a>
-                    </div>
-                    <span style="--pt:0.5" class="mark mark--frequency" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><g class="m-chirp" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24 C8 11 12 37 16 24 C19 14 22 32.5 25 24 C27 18 29 29.5 31 24 C32.5 20 34 27.4 35.5 24 C36.6 21.6 37.7 26 39 24 C40 22.6 41.2 25 42.5 23.7" stroke-width="10.88" stroke-opacity="0.043"/><path d="M5 24 C8 11 12 37 16 24 C19 14 22 32.5 25 24 C27 18 29 29.5 31 24 C32.5 20 34 27.4 35.5 24 C36.6 21.6 37.7 26 39 24 C40 22.6 41.2 25 42.5 23.7" stroke-width="6.72" stroke-opacity="0.079"/><path d="M5 24 C8 11 12 37 16 24 C19 14 22 32.5 25 24 C27 18 29 29.5 31 24 C32.5 20 34 27.4 35.5 24 C36.6 21.6 37.7 26 39 24 C40 22.6 41.2 25 42.5 23.7" stroke-width="4.0" stroke-opacity="0.141"/></g></svg></span>
-                  </li>
-                  <li class="labs-row">
-                    <div class="labs-copy">
-                      <h3 class="display labs-name">noted 1.0</h3>
-                      <p class="labs-line">Talk to your mix.</p>
-                      <a class="entry-link mono" href="https://notedbymm.com" target="_blank" rel="noopener">Launch&thinsp;&#8599;</a>
-                    </div>
-                    <span style="--pt:0.5" class="mark mark--noted" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.5 C13 16.8 17.5 24.6 23.5 20.8 S32.5 17.6 38.5 20.6" stroke-width="10.88" stroke-opacity="0.041"/><path d="M9 20.5 C13 16.8 17.5 24.6 23.5 20.8 S32.5 17.6 38.5 20.6" stroke-width="6.72" stroke-opacity="0.074"/><path d="M9 20.5 C13 16.8 17.5 24.6 23.5 20.8 S32.5 17.6 38.5 20.6" stroke-width="4.0" stroke-opacity="0.133"/></g><g class="m-reply" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 30.5 C18.5 27.8 22 32.6 27.5 29.6" stroke-width="10.88" stroke-opacity="0.025"/><path d="M15 30.5 C18.5 27.8 22 32.6 27.5 29.6" stroke-width="6.72" stroke-opacity="0.046"/><path d="M15 30.5 C18.5 27.8 22 32.6 27.5 29.6" stroke-width="4.0" stroke-opacity="0.082"/></g></svg></span>
-                  </li>
-                </ul>
-              </div>
-              <dl class="brief">
-                <div class="brief-row"><dt class="mono">Why I built it</dt><dd>I&rsquo;m a musician and composer, and Melomaniac Studios is my label. I want to make music for high-end creative brands, and those brands hire studios, not SoundCloud links. So I built the studio, and now it holds my music technology too.</dd></div>
-                <div class="brief-row"><dt class="mono">Who it&rsquo;s for</dt><dd>Not everyday listeners. It&rsquo;s built so creative brands and their communities notice me. Taken seriously by a few specific people, not liked by a general many.</dd></div>
-                <div class="brief-row"><dt class="mono">How it went</dt><dd>Further than I planned. It started as a label for my releases. Now it holds music technology too, with Labs as the newest wing.</dd></div>
-                <div class="brief-row"><dt class="mono">What blocked it</dt><dd>The hard part isn&rsquo;t keeping products alive. It&rsquo;s deciding which ones deserve to: which serve a real person, and which I just enjoyed building. Being honest about the difference is the discipline.</dd></div>
-                <div class="brief-row"><dt class="mono">Where it stands</dt><dd>One of the things I&rsquo;m proudest of. The music side lives at melomaniacstudios.com.</dd></div>
-              </dl>
-              </div>
-            </div>
-          </div>
-          -->
-        </div>
-      </div>
-    </article>
-
-    <article class="entry entry--major" id="echoes" data-t="0.60" data-name="Echoes" data-cat="Consumer · music memory">
-      <div class="entry-head">
-        <span style="--pt:0.6" class="mark mark--echoes" data-focus="40.3 67.9" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="ec0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.179"/><stop offset="26.8%" stop-color="currentColor" stop-opacity="0.11"/><stop offset="61.2%" stop-color="currentColor" stop-opacity="0.038"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><ellipse cx="17" cy="31" rx="6.4" ry="6.4" fill="url(#ec0)"/><g class="m-rings"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 24.1 A7 7 0 1 1 10.9 27.5" stroke-width="11.424" stroke-opacity="0.028"/><path d="M18.2 24.1 A7 7 0 1 1 10.9 27.5" stroke-width="7.056" stroke-opacity="0.049"/><path d="M18.2 24.1 A7 7 0 1 1 10.9 27.5" stroke-width="4.2" stroke-opacity="0.088"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24.5 20.4 A13 13.6 0 1 1 5.2 36.5" stroke-width="11.424" stroke-opacity="0.019"/><path d="M24.5 20.4 A13 13.6 0 1 1 5.2 36.5" stroke-width="7.056" stroke-opacity="0.035"/><path d="M24.5 20.4 A13 13.6 0 1 1 5.2 36.5" stroke-width="4.2" stroke-opacity="0.062"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15.3 11.6 A19.5 20.5 0 0 1 33 42.2" stroke-width="11.424" stroke-opacity="0.012"/><path d="M15.3 11.6 A19.5 20.5 0 0 1 33 42.2" stroke-width="7.056" stroke-opacity="0.022"/><path d="M15.3 11.6 A19.5 20.5 0 0 1 33 42.2" stroke-width="4.2" stroke-opacity="0.039"/></g></g></svg></span>
-        <div class="entry-meta">
-          <p class="mono entry-pos">05 / Feeling</p>
-          <span class="entry-axis" aria-hidden="true"><i style="--pt:0.60"></i></span>
-          <!-- held out of the scan row (layer 1), copy preserved and still
-               carried by the article's data-cat for the hero readout:
-          <p class="mono entry-cat">Consumer · music memory</p> -->
-        </div>
-        <div class="entry-main">
-          <h2 class="display entry-name">Echoes</h2>
-          <div class="entry-line">
-            <p class="entry-desc">Save a song to a place</p>
-            <span class="entry-status mono">Live</span>
-            <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="echoes-sum" aria-label="Echoes summary"><span class="tgl" aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="entry-sum" id="echoes-sum">
-        <div class="entry-sum-inner" hidden="until-found">
-          <div class="sum">
-            <p class="sum-lede">Save a song to the place you heard it. A timeline and a map of where music happened to you. I left home seven years ago and have moved a lot since. A song puts me back in a place, closer than any photo. You keep every photo and none&nbsp;of&nbsp;the&nbsp;songs.</p>
-            <p class="mono sum-credit">by Melomaniac Studios</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>People who relate to music this way</dd></div>
-              <div class="fact"><dt class="mono">How it went</dt><dd>No likes, no counts, friends kept using it</dd></div>
-              <div class="fact"><dt class="mono">What blocked it</dt><dd>Lost Spotify&rsquo;s API, rebuilt on listening</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd><a class="entry-link mono" href="https://echoesbymm.com" target="_blank" rel="noopener">echoesbymm.com&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-          <div class="sum">
-          -->
-          <!-- earlier ledes, held out of display, copy preserved:
-              <p class="sum-lede">Save a song to the place you heard it, a timeline and a map of where music happened to you. A song puts me back in a place, closer than any photo.</p>
-              <p class="sum-lede">Save a song to the place you heard it, on a timeline and a map. A song puts me back in a place, closer than any photo.</p>
-              three-sentence option, if the repetition reads as reinforcement rather than restatement:
-              <p class="sum-lede">Save a song to the place you heard it. A timeline and a map of where music happened to you. A song puts me back in a place, closer than any photo.</p>
-            -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-            <p class="sum-lede">Save a song to the place you heard it. A timeline and a map of where music&nbsp;happened&nbsp;to&nbsp;you.</p>
-            <p class="mono sum-credit">by Melomaniac Studios</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>People who relate to music this way</dd></div>
-              <div class="fact"><dt class="mono">Stage</dt><dd>Active development</dd></div>
-              <div class="fact"><dt class="mono">Outcome</dt><dd>Friends kept using it</dd></div>
-              <div class="fact fact--link"><dt class="mono">Live at</dt><dd><a class="entry-link mono" href="https://echoesbymm.com" target="_blank" rel="noopener">echoesbymm.com&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <div class="entry-more">
-            <button class="more-toggle mono" type="button" aria-expanded="false" aria-controls="echoes-brief"><span class="more-label">Full brief</span> <span class="tgl" aria-hidden="true">+</span></button>
-            <div class="more-panel" id="echoes-brief">
-              <div class="more-panel-inner" hidden="until-found">
-              <dl class="brief">
-                <div class="brief-row"><dt class="mono">Why I built it</dt><dd>I left home seven years ago and have moved a lot since. A song puts me back in a place, closer than any photo. You keep every photo and none of the songs, so I built the thing that keeps them.</dd></div>
-                <div class="brief-row"><dt class="mono">Who it&rsquo;s for</dt><dd>It started as mine, then friends kept using it. Now it&rsquo;s a small, quiet social space for people who relate to music this way. I assumed that was a niche of one, and it isn&rsquo;t.</dd></div>
-                <div class="brief-row"><dt class="mono">How it went</dt><dd>It&rsquo;s live, and what people save is more personal than I expected to be trusted with. That shaped the product: no likes, no counts, nothing that turns a memory into a performance.</dd></div>
-                <div class="brief-row"><dt class="mono">What blocked it</dt><dd>Spotify closed off API access, the kind of failure that can end a project. I rebuilt around audio recognition, so the app now identifies songs from the room itself. That made it better and open to everyone, but I never want that exposure again.</dd></div>
-                <div class="brief-row"><dt class="mono">Where it stands</dt><dd>Live at echoesbymm.com, in active development, and the project I care about most.</dd></div>
-              </dl>
-              </div>
-            </div>
-          </div>
-          -->
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="melomania" data-t="0.80" data-name="MELOMANIA" data-cat="Live series · Toronto">
-      <div class="entry-head">
-        <span style="--pt:0.8" class="mark mark--melomania" data-focus="44.4 59" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="mm0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.195"/><stop offset="24.4%" stop-color="currentColor" stop-opacity="0.117"/><stop offset="59.6%" stop-color="currentColor" stop-opacity="0.041"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><ellipse cx="13" cy="37" rx="6.0" ry="6.0" fill="url(#mm0)"/><g class="m-arcs"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.6 35 C22.2 33.3 20.6 31.7 19.9 30.6 C19.2 29.6 17.3 29.9 16.4 29.2 C15.7 28.6 14.9 29.7 14.2 29.1" stroke-width="12.512" stroke-opacity="0.033"/><path d="M21.6 35 C22.2 33.3 20.6 31.7 19.9 30.6 C19.2 29.6 17.3 29.9 16.4 29.2 C15.7 28.6 14.9 29.7 14.2 29.1" stroke-width="7.728" stroke-opacity="0.059"/><path d="M21.6 35 C22.2 33.3 20.6 31.7 19.9 30.6 C19.2 29.6 17.3 29.9 16.4 29.2 C15.7 28.6 14.9 29.7 14.2 29.1" stroke-width="4.6" stroke-opacity="0.102"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M28 34.1 C29 30.4 26.4 28 25 26.1 C23.6 24.3 20.7 23 19.2 24.1 C17.7 25.1 16.9 22.4 15.1 23.7" stroke-width="12.512" stroke-opacity="0.023"/><path d="M28 34.1 C29 30.4 26.4 28 25 26.1 C23.6 24.3 20.7 23 19.2 24.1 C17.7 25.1 16.9 22.4 15.1 23.7" stroke-width="7.728" stroke-opacity="0.04"/><path d="M28 34.1 C29 30.4 26.4 28 25 26.1 C23.6 24.3 20.7 23 19.2 24.1 C17.7 25.1 16.9 22.4 15.1 23.7" stroke-width="4.6" stroke-opacity="0.07"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M34.3 33.3 C35.7 28.6 32.3 24.3 31.2 22 C29.9 19.5 26.3 17.6 23.7 17.5 C21 17.3 17.8 15.7 15.1 18.3" stroke-width="12.512" stroke-opacity="0.015"/><path d="M34.3 33.3 C35.7 28.6 32.3 24.3 31.2 22 C29.9 19.5 26.3 17.6 23.7 17.5 C21 17.3 17.8 15.7 15.1 18.3" stroke-width="7.728" stroke-opacity="0.026"/><path d="M34.3 33.3 C35.7 28.6 32.3 24.3 31.2 22 C29.9 19.5 26.3 17.6 23.7 17.5 C21 17.3 17.8 15.7 15.1 18.3" stroke-width="4.6" stroke-opacity="0.045"/></g></g></svg></span>
-        <div class="entry-meta">
-          <p class="mono entry-pos">06 / Feeling</p>
-          <span class="entry-axis" aria-hidden="true"><i style="--pt:0.80"></i></span>
-          <!-- held out of the scan row (layer 1), copy preserved and still
-               carried by the article's data-cat for the hero readout:
-          <p class="mono entry-cat">Live series · Toronto</p> -->
-        </div>
-        <div class="entry-main">
-          <h2 class="display entry-name">MELOMANIA</h2>
-          <div class="entry-line">
-            <p class="entry-desc">Toronto live series, sets written fresh</p>
-            <span class="entry-status mono">Active</span>
-            <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="melomania-sum" aria-label="MELOMANIA summary"><span class="tgl" aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="entry-sum" id="melomania-sum">
-        <div class="entry-sum-inner" hidden="until-found">
-          <div class="sum">
-            <p class="sum-lede">I don&rsquo;t like DJing. Most DJs don&rsquo;t make what they play, and most musicians can&rsquo;t play what they make. So I doubled down: every set written from scratch for its night. This is where both halves of this page meet: every emotional decision gets a number within&nbsp;two&nbsp;steps.</p>
-            <dl class="sum-facts">
-              <!-- held for space while the two placeholders below are unfilled; once they are two-line facts this returns: <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>A Toronto audience that knows DJ sets</dd></div> -->
-              <div class="fact fact--wide"><dt class="mono">How it went</dt><dd><mark class="ph">[ARMIN: whether the nights broke even, what you paid artists out of pocket, roughly how many editions and what size rooms]</mark></dd></div>
-              <div class="fact fact--wide"><dt class="mono">Where it stands</dt><dd><mark class="ph">[ARMIN: running / paused / between seasons — and what would restart it]</mark></dd></div>
-            </dl>
-          </div>
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-          <div class="sum">
-          -->
-          <!-- shortened for layer 2, previous lede preserved:
-              <p class="sum-lede">A live electronic series in Toronto where every set is written from scratch for that night. Most DJs don&rsquo;t make what they play, and most musicians can&rsquo;t play what they make.</p>
-            -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-            <p class="sum-lede">A live electronic series in Toronto, every set written from scratch for that night. Most DJs don&rsquo;t make what they play, and most musicians can&rsquo;t play what they make.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>A Toronto audience that knows DJ sets</dd></div>
-              <div class="fact"><dt class="mono">Stage</dt><dd>Active</dd></div>
-            </dl>
-          </div>
-          <div class="entry-more">
-            <button class="more-toggle mono" type="button" aria-expanded="false" aria-controls="melomania-brief"><span class="more-label">Full brief</span> <span class="tgl" aria-hidden="true">+</span></button>
-            <div class="more-panel" id="melomania-brief">
-              <div class="more-panel-inner" hidden="until-found">
-          -->
-          <!-- held out of display (de-templating), copy preserved:
-                <div class="brief-row"><dt class="mono">What blocked it</dt><dd>The economics of an independent night are unforgiving, and the audience for live electronic performance in this city has to be built rather than found.</dd></div>
-                -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-              <dl class="brief">
-                <div class="brief-row"><dt class="mono">Why I built it</dt><dd>I don&rsquo;t like DJing. Offered a Toronto slot, I wrote my own music and played only that. Most DJs don&rsquo;t make what they play, and most musicians can&rsquo;t play what they make. So I doubled down: every set written from scratch for its night.</dd></div>
-                <div class="brief-row"><dt class="mono">Who it&rsquo;s for</dt><dd>A Toronto audience that mostly knows DJ sets. From across a room the two look identical, so I taught the audience the difference beforehand. Teaching people to receive the thing is part of making the thing.</dd></div>
-                <div class="brief-row"><dt class="mono">How it went</dt><dd>This is where both halves of this page meet. A feeling about a night becomes bookings, ticketing, promotion and a door split within a week. Every emotional decision gets a number within two steps, and I learned to hold both. <mark class="ph">[ARMIN: whether the nights broke even, what you paid artists out of pocket, roughly how many editions and what size rooms]</mark></dd></div>
-          -->
-          <!-- held out of display (de-templating), copy preserved:
-                <div class="brief-row"><dt class="mono">What blocked it</dt><dd>The economics of an independent night are unforgiving, and the audience for live electronic performance in this city has to be built rather than found.</dd></div>
-                -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-                <div class="brief-row"><dt class="mono">Where it stands</dt><dd><mark class="ph">[ARMIN: running / paused / between seasons — and what would restart it]</mark></dd></div>
-              </dl>
-              </div>
-            </div>
-          </div>
-          -->
-        </div>
-      </div>
-    </article>
-
-    <article class="entry entry--minor" id="live-sets" data-t="0.95" data-name="Live sets" data-cat="Performance · original">
-      <div class="entry-head">
-        <span style="--pt:0.95" class="mark mark--livesets" data-focus="48.7 49.5" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><defs><radialGradient id="ls0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.088"/><stop offset="22.6%" stop-color="currentColor" stop-opacity="0.051"/><stop offset="58.4%" stop-color="currentColor" stop-opacity="0.018"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><ellipse cx="24" cy="24" rx="20" ry="10" fill="url(#ls0)"/><g class="m-draw" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26.5 C6.5 25.8 7.2 19.6 9 21.8 C11.4 24.8 11.8 33.5 14 30.6 C16.4 27.4 15.8 15.2 18.6 17.9 C21 20.2 20.6 30.8 23 28.2 C25.8 25.2 24.6 10.6 27.8 13.6 C30.4 16 29.2 34.6 32 31.4 C34 29.1 33.6 20.9 35.8 22.6 C37.6 24 37.4 27.9 39.4 26.2 C41 24.8 42 25.9 44 25.1" stroke-width="13.328" stroke-opacity="0.038"/><path d="M4 26.5 C6.5 25.8 7.2 19.6 9 21.8 C11.4 24.8 11.8 33.5 14 30.6 C16.4 27.4 15.8 15.2 18.6 17.9 C21 20.2 20.6 30.8 23 28.2 C25.8 25.2 24.6 10.6 27.8 13.6 C30.4 16 29.2 34.6 32 31.4 C34 29.1 33.6 20.9 35.8 22.6 C37.6 24 37.4 27.9 39.4 26.2 C41 24.8 42 25.9 44 25.1" stroke-width="8.232" stroke-opacity="0.066"/><path d="M4 26.5 C6.5 25.8 7.2 19.6 9 21.8 C11.4 24.8 11.8 33.5 14 30.6 C16.4 27.4 15.8 15.2 18.6 17.9 C21 20.2 20.6 30.8 23 28.2 C25.8 25.2 24.6 10.6 27.8 13.6 C30.4 16 29.2 34.6 32 31.4 C34 29.1 33.6 20.9 35.8 22.6 C37.6 24 37.4 27.9 39.4 26.2 C41 24.8 42 25.9 44 25.1" stroke-width="4.9" stroke-opacity="0.113"/></g></svg></span>
-        <div class="entry-meta">
-          <p class="mono entry-pos">07 / Feeling</p>
-          <span class="entry-axis" aria-hidden="true"><i style="--pt:0.95"></i></span>
-          <!-- held out of the scan row (layer 1), copy preserved and still
-               carried by the article's data-cat for the hero readout:
-          <p class="mono entry-cat">Performance · original</p> -->
-        </div>
-        <div class="entry-main">
-          <h2 class="display entry-name">Live sets</h2>
-          <div class="entry-line">
-            <p class="entry-desc">Original electronic sets under my name</p>
-            <span class="entry-status mono">Ongoing</span>
-            <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="live-sets-sum" aria-label="Live sets summary"><span class="tgl" aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="entry-sum" id="live-sets-sum">
-        <div class="entry-sum-inner" hidden="until-found">
-          <div class="sum">
-            <p class="sum-lede">Original electronic sets performed under my own name, built for rooms rather than playlists. The one thing I make that answers to nothing. A set is guesses, made in advance, about what a room will need in forty minutes. You find out if you were right standing in&nbsp;front&nbsp;of&nbsp;it.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>A room, on one night</dd></div>
-              <div class="fact"><dt class="mono">How it went</dt><dd>More honest than any product metric</dd></div>
-              <div class="fact fact--link"><dt class="mono">Hear it</dt><dd><a class="entry-link mono" href="https://soundcloud.com/arminsaber" target="_blank" rel="noopener">hear a set&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-          <div class="sum">
-            <p class="sum-lede">Original electronic sets performed under my own name, built for rooms rather than playlists. The one thing I make that answers to nothing.</p>
-            <dl class="sum-facts">
-              <div class="fact"><dt class="mono">Who it&rsquo;s for</dt><dd>A room, on one night</dd></div>
-              <div class="fact"><dt class="mono">Stage</dt><dd>Ongoing</dd></div>
-              <div class="fact fact--link"><dt class="mono">Hear it</dt><dd><a class="entry-link mono" href="https://soundcloud.com/arminsaber" target="_blank" rel="noopener">hear a set&thinsp;&#8599;</a></dd></div>
-            </dl>
-          </div>
-          -->
-          <!-- held out of display (de-templating), copy preserved:
-            <div class="brief-row"><dt class="mono">Who it&rsquo;s for</dt><dd>A room, on one night. Not a playlist, not an algorithm, not a market.</dd></div>
-            <div class="brief-row"><dt class="mono">What blocked it</dt><dd>Nothing blocks it. It&rsquo;s the part that runs on its own.</dd></div>
-            <div class="brief-row"><dt class="mono">Where it stands</dt><dd>Ongoing.</dd></div>
-          -->
-          <!-- HELD OUT OF DISPLAY, copy preserved verbatim: the summary and full brief as they stood before the one-screen cards. Layer 3 and its control live here. To restore, lift this block out of its comment.
-
-          <dl class="brief brief--flat">
-            <div class="brief-row"><dt class="mono">Why I built it</dt><dd>The one thing I make that answers to nothing. Everything else in my week reports to numbers.</dd></div>
-            <div class="brief-row"><dt class="mono">How it went</dt><dd>A set is guesses, made in advance, about what a room will need in forty minutes. You find out if you were right standing in front of it. Faster and more honest than any product metric.</dd></div>
-          </dl>
-          -->
-        </div>
-      </div>
-    </article>
-
-  </section>
-
-
-  
-  <section class="closer" aria-label="The feeling end">
-    <figure class="closer-art" data-focus="72.95 46.29" data-lip-width="8.38">
-      <img src="img/art/leopard.webp" alt="A leopard on vermilion" width="1122" height="1402" decoding="async" loading="lazy">
-    </figure>
-  </section>
-
-  <footer class="ending">
-    <p class="mono ending-eyebrow">The feeling end</p>
-    <nav class="ending-contact" aria-label="Contact">
-      <a class="mono" href="https://instagram.com/armiiinsaber" target="_blank" rel="noopener">Instagram</a>
-      <a class="mono" href="https://soundcloud.com/arminsaber" target="_blank" rel="noopener">SoundCloud</a>
-      <a class="mono" href="https://open.spotify.com/artist/5cI5jeUkUKcKSvMs5DNKno" target="_blank" rel="noopener">Spotify</a>
-      <a class="mono" href="https://music.apple.com/us/artist/armin-saber/1690610771" target="_blank" rel="noopener">Apple Music</a>
-    </nav>
-    <div class="ending-base">
-      <span class="mono">Armin Saber, Toronto</span>
-      <span class="ending-glyph" aria-hidden="true"><i class="pole pole--logic"></i><i class="pole pole--feel"></i></span>
-      <span class="mono">Logic → feeling, top to bottom</span>
-    </div>
-  </footer>
-
+<section class="band contact on-night" id="contact" aria-labelledby="contact-h">
+<div class="wrap">
+<h2 class="display" id="contact-h">Get in touch</h2>
+<p style="margin-top:18px">Email is the fastest way to reach me.</p>
+<div class="btn-row"><a class="btn btn-primary" href="mailto:armin@melomaniacstudios.com">Email me<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn" href="https://www.linkedin.com/in/armin-saber-6b3b82190/" target="_blank" rel="noopener">LinkedIn<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 11.500 11.500 4.500M5.500 4.500h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="btn" role="link" aria-disabled="true">Résumé <span class="btn-note">PDF to come</span></span></div>
+</div>
+</section>
 </main>
-
-<script src="script.js"></script>
+<div class="foot-wrap"><footer class="foot wrap"><span>Armin Saber, Toronto</span><span>Built by hand as a static site</span></footer></div>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/spectrum.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wealthsimple · Armin Saber</title>
+<meta name="description" content="Armin Saber's work on Growth at Wealthsimple: a triage agent for Jira tickets, card activation, cheque deposits and household referrals.">
+<link rel="canonical" href="https://arminsaber.com/wealthsimple/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Armin Saber">
+<meta property="og:title" content="Wealthsimple · Armin Saber">
+<meta property="og:description" content="Armin Saber's work on Growth at Wealthsimple: a triage agent for Jira tickets, card activation, cheque deposits and household referrals.">
+<meta property="og:url" content="https://arminsaber.com/wealthsimple/">
+<meta property="og:image" content="https://arminsaber.com/assets/og/wealthsimple.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<noscript><style>img[data-src] { display: none; }</style></noscript>
+</head>
+<body style="--t:0.06">
+<a class="btn btn-primary skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a class="brand" href="/">Armin Saber</a>
+<nav class="btn-row" aria-label="Site">
+<a class="btn" href="/#work">All work</a>
+<a class="btn btn-primary" href="/#contact">Contact</a>
+</nav>
+</header>
+<main id="main">
+<article class="project wrap" style="--t:0.06">
+<header class="p-head">
+<div class="p-pos" role="img" aria-label="On the line from logic to feeling, Wealthsimple sits 6 percent of the way toward feeling"><span class="l">Logic</span><i></i><span class="r">Feeling</span></div>
+<p class="eyebrow">Growth, 2024 to present</p>
+<h1 class="display p-title">Wealthsimple</h1>
+<p class="lede">I work on Growth at Wealthsimple. My main project is a triage agent for Jira tickets, which I proposed and built.</p>
+
+</header>
+<section class="sig" aria-label="The triage agent as a diagram"><div class="sig-head"><p>Tickets move through the agent in the pilot's real shares. Each dot is 50 of the 2,000 tickets.</p></div><div class="stage triage"><div class="tri-grid"><canvas aria-hidden="true"></canvas>
+<div class="tri-box tri-queue"><b>A ticket arrives</b>A new request lands in the Jira queue</div>
+<div class="tri-in"><div class="tri-box">About 1,000 tickets already triaged by hand</div><div class="tri-box">Each team's practices, kept in Notion</div></div>
+<div class="tri-box tri-agent"><b>The agent reads it</b>It compares the ticket with each team's practices and with past tickets</div>
+<div class="tri-box tri-note">Each rule is its own piece, so a new one never disturbs the others</div>
+<div class="tri-out">
+<div class="tri-box"><span class="num">15%</span><b>Closes it</b><span>Yes or no referral eligibility checks</span><span class="tri-count">300 closed by the agent</span></div>
+<div class="tri-box"><span class="num">70%</span><b>Routes it</b><span>To the right team, with none sent back</span><span class="tri-count">1,400 routed to the right team</span></div>
+<div class="tri-box"><span class="num">15%</span><b>Hands it over</b><span>To the person who used to triage everything</span><span class="tri-count">300 handed to a person</span></div>
+</div></div>
+<div class="tri-foot"><p class="small">A diagram built from the pilot numbers. No internal data is shown.</p><button class="btn sig-controls" type="button" data-tri-replay>Replay</button></div></div></section>
+<section class="sec"><h2>Problem</h2><div class="sec-body"><p class="big">Operations tickets all landed in one Jira queue. One person read each ticket and sent it to the right team by hand.</p></div></section>
+<section class="sec"><h2>What I learned</h2><div class="sec-body"><p class="big">Most of what the agent needed was already written down.</p><p>About 1,000 tickets had been triaged by hand, and each team kept its practices in Notion. The agent learned from both.</p><p>My first version relearned everything when one rule changed. The specialists pushed me to make each rule its own piece.</p></div></section>
+<section class="sec"><h2>Decisions</h2><div class="sec-body"><ol class="decisions"><li><h3>Close only the certain tickets</h3><p>The agent closes yes or no referral eligibility checks on its own. Everything else goes to a team or a person.</p><p class="trade"><b>Traded off</b><span>A higher closing rate at launch. Closing more ticket types is waiting on senior leadership approval.</span></p></li><li><h3>Keep a person on the hard 15%</h3><p>Tickets the agent can't place go to the person who used to triage everything.</p><p class="trade"><b>Traded off</b><span>Full automation. I wanted a queue the teams would trust.</span></p></li><li><h3>Each team approves its own queue</h3><p>Every reviewer tested the tickets routed to their team and approved the agent before it touched their queue.</p><p class="trade"><b>Traded off</b><span>Speed. It ran as a 30 day pilot before it launched.</span></p></li><li><h3>Measure what teams send back</h3><p>Senior engineering set the benchmark at 80%. A ticket counts as right when no team returns it.</p><p class="trade"><b>Traded off</b><span>Precision. A team that quietly fixed a wrong ticket would not show up in the measure.</span></p></li></ol></div></section>
+<section class="sec"><h2>Result</h2><div class="sec-body"><div class="statline"><div class="stat"><p class="num">15%</p><p>closed by the agent on its own</p></div><div class="stat"><p class="num">70%</p><p>routed to the right team</p></div><div class="stat"><p class="num">0</p><p>of that 85% sent back, against an 80% benchmark</p></div></div><p>I tested it on 2,000 new tickets in a month. The other 15% goes to the person who used to triage everything.</p><p>It launched in November 2025 and is still running. It is Wealthsimple's first multi platform autonomous agent.</p></div></section>
+<div class="more"><h2 class="display">More from Growth</h2>
+<section class="piece"><h3>Card activation</h3><div class="sec-body">
+<p class="big">A third of shipped credit cards were not activated within the two week window.</p>
+<p>Most were ordered for travel and FX, and over 80% of inactive cards had no activation attempt. That pointed to timing, not a broken system.</p>
+<div class="act"><p class="num" aria-live="polite">66%</p><div><div class="seg sig-controls" role="group" aria-label="Activation window"><button type="button" data-act="66" aria-pressed="true">Two week window</button><button type="button" data-act="88" aria-pressed="false">Four week window</button></div><div class="act-cards" aria-hidden="true" style="margin-top:14px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="small" style="margin-top:10px">Each card is one in a hundred shipped. Filled cards were activated.</p></div></div>
+<p>Extending the window to four weeks moved activation from 66% to 88%. It took two weeks from start to finish.</p>
+<p>The team still measures activation plus a revenue transaction within four weeks.</p>
+</div></section>
+<section class="piece"><h3>Cheque deposits</h3><div class="sec-body">
+<p class="big">A tool that reads images of physical cheques into text and automates the deposit.</p>
+<div class="statline"><div class="stat"><p class="num">700<small> to </small>1,200</p><p>deposits a day</p></div><div class="stat"><p class="num">95%</p><p>accuracy</p></div></div>
+<p>The misses traced to one institution's cheque format.</p>
+</div></section>
+<section class="piece"><h3>Household referrals</h3><div class="sec-body">
+<p class="big">I owned the household referral funnel for the tiered transfer promotion, on the team behind 35% household growth.</p>
+<p>I noticed that one person in a household, often a parent, drove the referrals and split money across the family to qualify. So I proposed combinable promotions.</p>
+</div></section></div>
+<section class="sec"><h2>My role, timeline and team</h2><div class="sec-body"><dl class="p-facts" style="margin-top:0;border-top:0;padding-top:0">
+<div><dt>Role</dt><dd>I proposed the triage agent and was its main builder.</dd></div><div><dt>Timeline</dt><dd>Built in summer 2025. A 30 day pilot ran in October 2025 and it launched that November.</dd></div><div><dt>Team</dt><dd>Two product specialists, a product manager, an on call engineer and a senior data person approved it for their teams.</dd></div>
+</dl></div></section>
+<nav class="p-next" aria-label="More work">
+<div><p class="eyebrow">Back</p><a class="btn" href="/#work"><svg style="transform:scaleX(-1)" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a></div>
+<div><p class="eyebrow"><span class="r">Toward feeling</span></p><a class="btn" href="/rentletter/">Rentletter<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</nav>
+</article>
+</main>
+<div class="foot-wrap"><footer class="foot wrap"><span>Armin Saber, Toronto</span><span>Built by hand as a static site</span></footer></div>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/triage.js" defer></script>
+</body>
+</html>
