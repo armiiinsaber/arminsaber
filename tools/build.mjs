@@ -30,9 +30,8 @@ let PRINTING = false;
 export const h = {
   btn: (label, href, { primary = false, external = /^https?:/.test(href) } = {}) =>
     `<a class="btn${primary ? " btn-primary" : ""}" href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${label}${external ? out : arrow}</a>`,
-  resume: () => HAS_RESUME
-    ? `<a class="btn" href="/resume.pdf" target="_blank" rel="noopener">Résumé${out}</a>`
-    : `<span class="btn" role="link" aria-disabled="true">Résumé <span class="btn-note">PDF to come</span></span>`,
+  // no file, no button: it comes back on the next build once resume.pdf exists
+  resume: () => HAS_RESUME ? `<a class="btn" href="/resume.pdf" target="_blank" rel="noopener">Résumé${out}</a>` : "",
   // name is a key in assets/img/manifest.json; sizes is the CSS sizes value
   img: (name, alt, { sizes = "(max-width: 700px) 100vw, 1240px", eager = false } = {}) => {
     const v = manifest[name];
@@ -228,4 +227,4 @@ const write = (file, s) => { const f = path.join(root, file); mkdirSync(path.dir
 write("index.html", homePage());
 for (const p of projects) write(`${p.slug}/index.html`, projectPage(p));
 write("print/index.html", printPage());
-console.log(`résumé: ${HAS_RESUME ? "linked" : "placeholder (no resume.pdf)"}   taste shape STL: ${HAS_STL ? "linked" : "absent"}`);
+console.log(`résumé: ${HAS_RESUME ? "linked" : "hidden (no resume.pdf)"}   taste shape STL: ${HAS_STL ? "linked" : "absent"}`);

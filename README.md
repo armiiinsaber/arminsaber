@@ -39,7 +39,7 @@ node tools/build.mjs
 
 Two files switch things on by being present when the build runs:
 
-- `resume.pdf` in the repo root turns the Résumé placeholder into a link.
+- The Résumé button is hidden until `resume.pdf` exists. To restore it, add that file to the repo root, run `node tools/build.mjs`, then commit both.
 - `assets/models/taste-shape-armin-2026.stl` adds "My shape" to the live
   3D view on the Taste Shape page and opens on it. It must be a binary STL.
 
