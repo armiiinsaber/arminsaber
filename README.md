@@ -68,16 +68,20 @@ Run all of these before every push. They need `puppeteer-core`; set
 `PUPPETEER_PATH` if it is not found.
 
 ```sh
-node tools/check-orphans.mjs       # line breaks, wrapped buttons, sideways overflow, console errors
+node tools/check-orphans.mjs       # line breaks, broken rows, overlaps, cut off text, sideways overflow, console errors
 node tools/check-consistency.mjs   # repeated roles, alignment, raw colours, contrast
-node tools/check-auditors.mjs      # plants ten faults and confirms each is caught
+node tools/check-auditors.mjs      # plants fourteen faults and confirms each is caught
 node tools/check-links.mjs         # every internal file and outbound link
 node tools/check-frames.mjs        # scroll profile in a headed Chrome on the real GPU
 ```
 
 - **Typography.** No text block ends on a single word or on a line under
-  40% of its longest line, at ten widths from 1440 down to 320. Copy is
+  40% of its longest line, at fifteen widths from 1440 down to 320. Copy is
   kept short enough for `text-wrap: balance` to even it out.
+- **Nothing is skipped quietly.** The layout auditor measures every text
+  node and every painted box on every page, header and footer included, and
+  fails when two collide. What it leaves out is listed at the top of
+  `check-orphans.mjs` with a reason.
 - **Consistency.** A role such as a section heading or a caption looks the
   same on every page. Deliberate exceptions are listed in the tool with a
   reason.

@@ -52,7 +52,8 @@ export async function launch(extra = {}) {
     headless: "shell", args: ["--enable-unsafe-swiftshader"], ...extra,
   });
 }
-export const WIDTHS = [1440, 1024, 900, 760, 640, 560, 430, 390, 360, 320];
+// common screens, plus both sides of the breakpoints where faults have hidden before
+export const WIDTHS = [1440, 1366, 1024, 980, 900, 861, 760, 640, 560, 521, 430, 390, 375, 360, 320];
 
 // Runs jobs a few at a time, so an auditor finishes sooner without crowding the machine.
 export async function pool(jobs, fn, size = 4) {

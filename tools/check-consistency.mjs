@@ -14,9 +14,10 @@
 // can be read and argued with.
 //
 //   node tools/check-consistency.mjs
+//     --width <n>   check one width (repeatable)
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { pages, serve, launch, root } from "./lib.mjs";
+import { pages, serve, launch, pool, root, WIDTHS as ALL } from "./lib.mjs";
 
 const ROLES = {
   "project title": ".p-head h1:not(.p-title-long)",
@@ -48,7 +49,8 @@ const EXCEPT = [
   ["stat number", "color", "*", "takes its page's accent"],
   ["caption", "color", ".noted-stage .cap", "on lime"],
 ];
-const WIDTHS = [1440, 390];
+const asked = process.argv.slice(2).flatMap((x, i, a) => (x === "--width" ? [+a[i + 1]] : []));
+const WIDTHS = asked.length ? asked : ALL;
 let failures = 0;
 const fail = (s) => { failures++; console.log(`FAIL  ${s}`); };
 
@@ -75,7 +77,7 @@ const browser = await launch();
 const P = await pages();
 for (const w of WIDTHS) {
   const seen = {}; // role -> prop -> Map(value -> where)
-  for (const p of P) {
+  await pool(P, async (p) => {
     const page = await browser.newPage();
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.setViewport({ width: w, height: 900, isMobile: w < 700, hasTouch: w < 700 });
@@ -119,7 +121,7 @@ for (const w of WIDTHS) {
     for (const e of data.edges) fail(`alignment  ${p} @${w}  ${e}`);
     for (const e of [...new Set(data.contrast)]) fail(`contrast  ${p} @${w}  ${e}`);
     await page.close();
-  }
+  });
   for (const [role, props] of Object.entries(seen)) for (const [k, vals] of Object.entries(props)) {
     if (vals.size > 1) fail(`${role} · ${k} @${w}  ${[...vals].map(([v, where]) => `${v} at ${where}`).join("  vs  ")}`);
   }

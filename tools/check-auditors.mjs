@@ -19,22 +19,26 @@ const CSS = path.join(root, "assets/site.css");
 const PAGE = path.join(root, "deka/index.html");
 const NARROW = ["--page", "/deka/", "--width", "390"];
 const FAULTS = [
-  { n: 1, what: "weight change on one decision title only", css: ".decisions li:first-child h3 { font-weight: 700; }", tool: "consistency", want: /FAIL {2}decision title · fontWeight/ },
-  { n: 2, what: "different family on one section heading", css: ".sec:nth-of-type(2) > h2 { font-family: Georgia, serif; }", tool: "consistency", want: /FAIL {2}section heading · fontFamily/ },
-  { n: 3, what: "hard coded colour in a rule", css: ".cap { color: #FF00AA; }", tool: "consistency", want: /FAIL {2}site\.css:\d+ {2}raw literal #FF00AA/ },
-  { n: 4, what: "a block pushed off the left edge", css: ".sec > h2 { margin-left: 9px; }", tool: "consistency", want: /FAIL {2}alignment/ },
-  { n: 5, what: "copy too faint to read", css: ".sec-body > p { color: var(--rule); }", tool: "consistency", want: /FAIL {2}contrast/ },
+  { n: 1, what: "weight change on one decision title only", css: ".decisions li:first-child h3 { font-weight: 700; }", tool: "consistency", args: ["--width", "390"], want: /FAIL {2}decision title · fontWeight/ },
+  { n: 2, what: "different family on one section heading", css: ".sec:nth-of-type(2) > h2 { font-family: Georgia, serif; }", tool: "consistency", args: ["--width", "390"], want: /FAIL {2}section heading · fontFamily/ },
+  { n: 3, what: "hard coded colour in a rule", css: ".cap { color: #FF00AA; }", tool: "consistency", args: ["--width", "390"], want: /FAIL {2}site\.css:\d+ {2}raw literal #FF00AA/ },
+  { n: 4, what: "a block pushed off the left edge", css: ".sec > h2 { margin-left: 9px; }", tool: "consistency", args: ["--width", "390"], want: /FAIL {2}alignment/ },
+  { n: 5, what: "copy too faint to read", css: ".sec-body > p { color: var(--rule); }", tool: "consistency", args: ["--width", "390"], want: /FAIL {2}contrast/ },
   { n: 6, what: "one word final line in a paragraph", html: ["Deka is live at dekaapp.com.", "Deka is live at<br>dekaapp.com."], tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}orphan/ },
   { n: 7, what: "a button that wraps", css: ".p-head .btn { white-space: normal; max-width: 70px; }", tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}no-wrap/ },
   { n: 8, what: "an element wider than the phone", css: ".p-head .lede { width: 520px; max-width: none; }", tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}sideways/ },
   { n: 9, what: "a missing script", html: ['<script src="/assets/js/deka.js" defer>', '<script src="/assets/js/gone.js" defer>'], tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}console/ },
-  { n: 10, what: "a numeral too wide for its column", css: ".result .num { font-size: 84px; }", tool: "orphans", args: ["--page", "/", "--width", "390"], want: /FAIL {2}\/ @390 {2}collide/ },
+  { n: 10, what: "a numeral too wide for its column", css: ".result .num { font-size: 84px; }", tool: "orphans", args: ["--page", "/", "--width", "390"], want: /FAIL {2}\/ @390 {2}spill/ },
+  { n: 11, what: "the name breaking in two in a 320 header", css: ".brand { white-space: normal; width: 60px; }", tool: "orphans", args: ["--page", "/deka/", "--width", "320"], want: /FAIL {2}\/deka\/ @320 {2}no-wrap {2}a\.brand/ },
+  { n: 12, what: "header buttons stacking at 320", css: ".top nav { flex-wrap: wrap; width: 90px; }", tool: "orphans", args: ["--page", "/deka/", "--width", "320"], want: /FAIL {2}\/deka\/ @320 {2}row .*Contact/ },
+  { n: 13, what: "a heading pulled over the text above it", css: ".p-head .p-title { margin-top: -30px; }", tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}overlap .*(eyebrow.*h1|h1.*eyebrow)/ },
+  { n: 14, what: "a button sitting on another button", css: ".top nav .btn + .btn { margin-left: -40px; }", tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}overlap .*a\.btn.*a\.btn/ },
 ];
 
 const run = (tool, args = []) => { const r = spawnSync("node", [path.join(root, `tools/check-${tool}.mjs`), ...args], { encoding: "utf8" }); return (r.stdout || "") + (r.stderr || ""); };
 const arg = process.argv[2];
 if (arg === "--control") {
-  const outs = { consistency: run("consistency"), orphans: run("orphans", NARROW) };
+  const outs = { consistency: run("consistency", ["--width", "390"]), orphans: run("orphans", NARROW) + run("orphans", ["--page", "/deka/", "--width", "320"]) + run("orphans", ["--page", "/", "--width", "390"]) };
   let bad = 0;
   for (const f of FAULTS) { const hit = f.want.test(outs[f.tool]); if (hit) bad++; console.log(`${hit ? "MATCHED (bad)" : "clean        "}  ${f.n}  ${f.what}`); }
   process.exit(bad ? 1 : 0);
