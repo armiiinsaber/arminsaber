@@ -28,6 +28,7 @@ const FAULTS = [
   { n: 7, what: "a button that wraps", css: ".p-head .btn { white-space: normal; max-width: 70px; }", tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}no-wrap/ },
   { n: 8, what: "an element wider than the phone", css: ".p-head .lede { width: 520px; max-width: none; }", tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}sideways/ },
   { n: 9, what: "a missing script", html: ['<script src="/assets/js/deka.js" defer>', '<script src="/assets/js/gone.js" defer>'], tool: "orphans", args: NARROW, want: /FAIL {2}\/deka\/ @390 {2}console/ },
+  { n: 10, what: "a numeral too wide for its column", css: ".result .num { font-size: 84px; }", tool: "orphans", args: ["--page", "/", "--width", "390"], want: /FAIL {2}\/ @390 {2}collide/ },
 ];
 
 const run = (tool, args = []) => { const r = spawnSync("node", [path.join(root, `tools/check-${tool}.mjs`), ...args], { encoding: "utf8" }); return (r.stdout || "") + (r.stderr || ""); };

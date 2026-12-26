@@ -160,9 +160,9 @@ ${panels}
 
 <section class="band wrap" aria-labelledby="results-h">
 <div class="band-head"><h2 class="display" id="results-h">Results</h2><p class="small">All four are from my work at Wealthsimple.</p></div>
-<div class="results">
+<div class="results-box"><div class="results">
 ${home.results.map((r) => `<div class="result"><p class="num">${r.num}</p><p>${r.text}</p></div>`).join("\n")}
-</div>
+</div></div>
 <div class="btn-row" style="margin-top:28px">${h.btn("How I got them", "/wealthsimple/", { primary: true })}</div>
 </section>
 
@@ -203,9 +203,9 @@ function printPage() {
 <h1 class="display">Armin Saber</h1>
 <p class="lede">${home.line}</p>
 <p class="small" style="margin-top:14px">${site.email} · arminsaber.com</p>
-<div class="results" style="margin-top:40px">
+<div class="results-box"><div class="results" style="margin-top:40px">
 ${home.results.map((r) => `<div class="result"><p class="num">${r.num}</p><p>${r.text}</p></div>`).join("\n")}
-</div>
+</div></div>
 </section>
 ${order.map((p) => article(p, { print: true })).join("\n")}
 <section class="wrap print-page" style="padding-block:48px"><div class="earlier">

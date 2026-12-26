@@ -9,7 +9,8 @@
 //                  line in its block. A two word runt is the same fault.
 //   3. no-wrap     A button holds one line.
 //   4. sideways    The page is never wider than the viewport.
-//   5. console     The page logs no errors and no request fails.
+//   5. collide     A large numeral never runs out of its own column.
+//   6. console     The page logs no errors and no request fails.
 //
 // Anything inside an aria-hidden element is not copy and is not audited.
 // This is a standing constraint, not a one-off pass: if a change cannot
@@ -72,6 +73,12 @@ await pool(P.flatMap((p) => W.map((w) => [p, w])), async ([p, w]) => {
         if (last.words.length === 1) out.push(`orphan   ${label}  last line: “${last.words[0]}”`);
         else if ((last.r - last.l) / longest < 0.4) out.push(`runt     ${label}  last line: “${last.words.join(" ")}”`);
       }
+      for (const el of document.querySelectorAll(".num")) {
+        if (!vis(el)) continue;
+        const g = document.createRange(); g.selectNodeContents(el);
+        const past = g.getBoundingClientRect().right - el.parentElement.getBoundingClientRect().right;
+        if (past > 1) out.push(`collide  “${el.textContent.trim()}” runs ${Math.round(past)}px out of its column`);
+      }
       const over = document.documentElement.scrollWidth - innerWidth;
       if (over > 0) out.push(`sideways page is ${over}px wider than the viewport`);
       // the root clips sideways overflow, so scrollWidth alone cannot see content
@@ -90,5 +97,5 @@ await pool(P.flatMap((p) => W.map((w) => [p, w])), async ([p, w]) => {
     await page.close();
 });
 await browser.close(); site.close();
-console.log(failures ? `\n${failures} fault(s) across ${checked} renders` : `\nno orphans and no runts, no wrapped buttons, no sideways scroll, no console errors: ${checked} renders (${P.length} pages × ${W.length} widths)`);
+console.log(failures ? `\n${failures} fault(s) across ${checked} renders` : `\nno orphans and no runts, no wrapped buttons, no colliding numerals, no sideways scroll, no console errors: ${checked} renders (${P.length} pages × ${W.length} widths)`);
 process.exit(failures ? 1 : 0);

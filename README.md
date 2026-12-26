@@ -70,7 +70,7 @@ Run all of these before every push. They need `puppeteer-core`; set
 ```sh
 node tools/check-orphans.mjs       # line breaks, wrapped buttons, sideways overflow, console errors
 node tools/check-consistency.mjs   # repeated roles, alignment, raw colours, contrast
-node tools/check-auditors.mjs      # plants nine faults and confirms each is caught
+node tools/check-auditors.mjs      # plants ten faults and confirms each is caught
 node tools/check-links.mjs         # every internal file and outbound link
 node tools/check-frames.mjs        # scroll profile in a headed Chrome on the real GPU
 ```

@@ -140,15 +140,17 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
 .band { padding-block: clamp(48px, 7vw, 96px); }
 .band-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(24px, 4vw, 44px); }
 .band-head h2 { font-size: clamp(34px, 4.6vw, 60px); }
-.results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+.results-box { container-type: inline-size; }
+.results { --fig: calc((25cqi - 48px) / 4.7); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
 .result { padding: 22px 24px 4px 0; border-right: 1px solid var(--rule); }
 .result + .result { padding-left: 24px; }
 .result:last-child { border-right: 0; }
-.result .num { font-size: clamp(44px, 5.6vw, 84px); line-height: 1; color: var(--logic); white-space: nowrap; }
+/* one size for all four, taken from the column so the longest always fits */
+.result .num { font-size: min(var(--fig), 72px); line-height: 1; color: var(--logic); white-space: nowrap; }
 .result .num small { font-size: 0.5em; letter-spacing: 0; }
 .result p { margin-top: 12px; font-size: 16px; line-height: 1.4; max-width: 17em; }
-@media (max-width: 980px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } .result { border-bottom: 1px solid var(--rule); padding-bottom: 22px; } .result:nth-child(2n) { border-right: 0; } .result:nth-child(odd) { padding-left: 0; } .result:nth-child(n+3) { border-bottom: 0; } }
-@media (max-width: 480px) { .result { padding-right: 12px; } .result + .result { padding-left: 14px; } .result:nth-child(odd) { padding-left: 0; } .result p { font-size: 15px; } }
+@media (max-width: 980px) { .results { --fig: calc((50cqi - 48px) / 4.7); grid-template-columns: repeat(2, minmax(0, 1fr)); } .result { border-bottom: 1px solid var(--rule); padding-bottom: 22px; } .result:nth-child(2n) { border-right: 0; } .result:nth-child(odd) { padding-left: 0; } .result:nth-child(n+3) { border-bottom: 0; } }
+@media (max-width: 480px) { .results { --fig: calc((50cqi - 26px) / 4.7); } .result { padding-right: 12px; } .result + .result { padding-left: 14px; } .result:nth-child(odd) { padding-left: 0; } .result p { font-size: 15px; } }
 
 /* ---------- work index ---------- */
 .group { border-top: 1px solid var(--ink); padding-top: 16px; margin-top: clamp(40px, 6vw, 72px); }
