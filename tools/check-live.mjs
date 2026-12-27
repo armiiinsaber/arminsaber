@@ -124,8 +124,17 @@ async function shot(browser, url, width) {
     await page.addStyleTag({ content: "* { will-change: auto !important; }" });
     await page.evaluate(() => window.__seen());
     // in slices, because a browser cannot photograph a very tall page in one piece
-    const { height } = page.viewportSize(), slices = [];
-    for (let y = 0; y < height; y += SLICE) slices.push(await page.screenshot({ clip: { x: 0, y, width, height: Math.min(SLICE, height - y) } }));
+    const { height } = page.viewportSize();
+    const photo = async () => { const out = []; for (let y = 0; y < height; y += SLICE) out.push(await page.screenshot({ clip: { x: 0, y, width, height: Math.min(SLICE, height - y) } })); return out; };
+    // Safari draws pictures coarsely after a resize and sharpens them half a second later,
+    // so photograph until two in a row match; the page is never reloaded, so a fault stays
+    let slices = await photo();
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(600);
+      await page.evaluate(() => window.__seen());
+      const next = await photo(), same = next.every((x, k) => x.equals(slices[k]));
+      slices = next; if (same) break;
+    }
     return { slices, height, errs };
   } finally { await ctx.close(); }
 }

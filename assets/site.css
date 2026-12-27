@@ -347,6 +347,8 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
 .noted-clock { font-size: clamp(64px, 11vw, 132px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .noted-wave { position: relative; width: 100%; height: clamp(110px, 16vw, 170px); touch-action: pan-y; cursor: ew-resize; }
 .noted-state { font-size: 15px; font-weight: 600; min-height: 1.5em; }
+/* room for two lines where the longest message needs them, so the page below never jumps */
+@media (max-width: 520px) { .noted-state { display: grid; align-content: center; min-height: 3em; } }
 .noted-play { width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--ink); color: var(--lime); display: grid; place-items: center; cursor: pointer; transition: box-shadow 0.4s var(--ease); }
 .noted-play svg { width: 28px; height: 28px; }
 .noted-stage.is-listening .noted-play { box-shadow: 0 0 0 10px color-mix(in srgb, var(--ink) 14%, transparent); }
