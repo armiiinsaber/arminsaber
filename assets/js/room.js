@@ -2,7 +2,7 @@
 // same few shapes repeated into depth, the way mirrors facing each other
 // repeat a room. It is a diagram, not a photograph. Moving across it
 // shifts the point the room recedes to.
-(() => {
+whenStyled(() => {
   const stage = document.querySelector(".room-stage");
   if (!stage) return;
   const canvas = stage.querySelector("canvas"), ctx = canvas.getContext("2d");
@@ -37,10 +37,10 @@
   new ResizeObserver(size).observe(stage);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting && !still; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(stage);
   size();
-})();
+});
 
 // MELOMANIA. The member card, turning under the pointer.
-(() => {
+whenStyled(() => {
   const stage = document.querySelector(".card-stage");
   if (!stage) return;
   const card = stage.querySelector(".mcard"), sheen = stage.querySelector(".mcard-sheen");
@@ -56,4 +56,4 @@
   stage.addEventListener("pointerleave", () => { idle = true; t0 = performance.now(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting && !still; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(stage);
   cx = tx; cy = ty; apply();
-})();
+});

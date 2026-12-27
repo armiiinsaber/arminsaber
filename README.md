@@ -70,11 +70,25 @@ Run all of these before every push. They need `puppeteer-core`; set
 ```sh
 node tools/check-orphans.mjs       # line breaks, broken rows, overlaps, cut off text, sideways overflow, console errors
 node tools/check-consistency.mjs   # repeated roles, alignment, raw colours, contrast
-node tools/check-auditors.mjs      # plants fourteen faults and confirms each is caught
-node tools/check-links.mjs         # every internal file and outbound link
+node tools/check-auditors.mjs      # plants sixteen faults and confirms each is caught
+node tools/check-links.mjs         # every link, and every path against its committed name, capitals included
+node tools/check-live.mjs --late   # same pixels when the stylesheet, scripts or fonts arrive late, in Chrome and Safari's engine
 node tools/check-frames.mjs        # scroll profile in a headed Chrome on the real GPU
 ```
 
+Run this after every push. It waits for the deploy, then compares the live
+site with the pushed commit, file by file and pixel by pixel, on every page
+at fifteen widths in Chrome and in WebKit, the engine inside Safari:
+
+```sh
+node tools/check-live.mjs
+```
+
+It needs Playwright with its WebKit build (`npx playwright install webkit`).
+
+- **Start through `whenStyled`.** Safari can run a page's scripts before the
+  stylesheet arrives. Every script in `assets/js` starts inside
+  `whenStyled(...)`, defined in `site.js`, so it never reads empty colours.
 - **Typography.** No text block ends on a single word or on a line under
   40% of its longest line, at fifteen widths from 1440 down to 320. Copy is
   kept short enough for `text-wrap: balance` to even it out.

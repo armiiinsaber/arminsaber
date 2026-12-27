@@ -2,7 +2,7 @@
 // Positions are the echoes in the render itself. The rings use the
 // product's own ripple curve (cubic-bezier(0.16, 1, 0.3, 1), scale 0.22
 // to 1) and are flattened to sit on the tilted ground.
-(() => {
+whenStyled(() => {
   const stage = document.querySelector(".echo-stage");
   if (!stage) return;
   const img = stage.querySelector("img"), canvas = stage.querySelector("canvas"), ctx = canvas.getContext("2d");
@@ -70,4 +70,4 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting && !still; if (visible && !raf) raf = requestAnimationFrame(frame); }, { threshold: 0.15 }).observe(stage);
   addEventListener("beforeprint", drawStill);
   size();
-})();
+});

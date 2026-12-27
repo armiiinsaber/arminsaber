@@ -2,10 +2,9 @@
 // end and loosens into a wave toward feeling. Projects sit on it.
 // Hover, drag, touch or focus moves along it; the panel below follows.
 // One canvas, eight transforms a frame, nothing written to the root.
-(() => {
+whenStyled(() => {
   const stage = document.querySelector(".sp-stage");
   if (!stage) return;
-  document.documentElement.classList.remove("no-js");
   const canvas = stage.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const nodes = [...stage.querySelectorAll(".sp-node")];
@@ -94,4 +93,4 @@
   setActive(0);
   size();
   start();
-})();
+});

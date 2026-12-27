@@ -2,7 +2,7 @@
 // watch it spread across them. Days 1 to 9 carry the plan; Day 10 is the
 // review. The real product plans in conversation; this shows only the
 // spreading, with an even spacing rule written for this page.
-(() => {
+whenStyled(() => {
   const root = document.querySelector(".deka");
   if (!root) return;
   const days = [...root.querySelectorAll(".deka-day")].slice(0, 9);
@@ -44,4 +44,4 @@
   }
   goals.forEach((g) => g.el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { g.n = Math.max(0, Math.min(MAX, g.n + +b.dataset.d)); render(); })));
   render();
-})();
+});

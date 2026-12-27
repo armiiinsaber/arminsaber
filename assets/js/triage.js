@@ -2,7 +2,7 @@
 // real proportions: 2,000 tickets, 15% closed, 70% routed, 15% to a person.
 // Each dot is 50 tickets. The boxes are HTML; the canvas only draws the
 // connectors and the dots between them.
-(() => {
+whenStyled(() => {
   const root = document.querySelector(".tri-grid");
   if (!root) return;
   const canvas = root.querySelector("canvas");
@@ -97,11 +97,11 @@
   addEventListener("beforeprint", finish);
   layout();
   if (still) finish();
-})();
+});
 
 // Card activation: the window moves from two weeks to four and the share
 // of activated cards moves from 66 to 88 in a hundred.
-(() => {
+whenStyled(() => {
   const root = document.querySelector(".act");
   if (!root) return;
   const num = root.querySelector(".num"), cards = [...root.querySelectorAll(".act-cards i")], btns = [...document.querySelectorAll("[data-act]")];
@@ -120,4 +120,4 @@
   show(66);
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => go(88), 500); } }, { threshold: 0.6 }).observe(root);
   addEventListener("beforeprint", () => { cancelAnimationFrame(raf); show((cur = 88)); });
-})();
+});

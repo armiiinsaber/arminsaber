@@ -1,7 +1,7 @@
 // Rentletter. A picture of the idea behind Fit, not the product's scoring.
 // Every known part counts the same here, and a part nobody can know, such
 // as rental history for a newcomer, is left out instead of counting as zero.
-(() => {
+whenStyled(() => {
   const root = document.querySelector(".fit");
   if (!root) return;
   const $ = (s) => root.querySelector(s);
@@ -33,4 +33,4 @@
   btns.forEach((b) => b.addEventListener("click", () => { level[b.dataset.fit] = +b.dataset.level; render(); }));
   none.addEventListener("input", render);
   render();
-})();
+});

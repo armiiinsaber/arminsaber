@@ -54,6 +54,7 @@ function head({ title, desc, slug, t }) {
   return `<!doctype html>
 <html lang="en" class="no-js">
 <head>
+<script>document.documentElement.classList.remove("no-js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -129,7 +130,7 @@ ${(p.js || []).map((f) => `<script src="/assets/js/${f}.js" defer></script>`).jo
 
 function homePage() {
   const nodes = order.map((p) => `<li style="--t:${p.t}"><a class="sp-node" href="/${p.slug}/" aria-label="${esc(p.name)}: ${esc(p.line)}"><span class="sp-dot"></span><span class="sp-name" aria-hidden="true">${p.short || p.name}</span></a></li>`).join("\n");
-  const panels = order.map((p) => `<div class="sp-panel" style="--t:${p.t}">
+  const panels = order.map((p, i) => `<div class="sp-panel${i ? "" : " is-on"}" style="--t:${p.t}">
 <div><p class="sp-read"><span>Logic ${Math.round((1 - p.t) * 100)}</span><i></i><span>Feeling ${Math.round(p.t * 100)}</span></p>
 <h2 class="display">${p.name}</h2>
 <p class="sp-line-copy">${p.line}</p></div>

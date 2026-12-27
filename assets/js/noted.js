@@ -3,7 +3,7 @@
 // pause. Drag the waveform to scrub. The waveform is my own track, KMBZ
 // (Heartless), read from precomputed peaks. The note text is sample text;
 // no audio plays and no mic opens.
-(() => {
+whenStyled(() => {
   const root = document.querySelector(".noted-stage");
   if (!root) return;
   const wave = root.querySelector(".noted-wave"), canvas = wave.querySelector("canvas"), ctx = canvas.getContext("2d");
@@ -71,4 +71,4 @@
   new ResizeObserver(size).observe(wave);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !started && !still) { started = true; playing = true; setState(); } go(); }, { threshold: 0.4 }).observe(root);
   renderNotes(); setState(); size();
-})();
+});

@@ -3,7 +3,7 @@
 // spherical harmonic, so each mode of the alphabet is computed live. When
 // the printable STL is present it loads that as "my shape".
 // Drag to turn. On touch, sideways turns and vertical still scrolls.
-(() => {
+whenStyled(() => {
   const stage = document.querySelector(".shape-stage");
   if (!stage) return;
   const canvas = stage.querySelector("canvas");
@@ -152,4 +152,4 @@
   addEventListener("beforeprint", render);
   size();
   const first = btns.find((b) => b.dataset.mode === "stl"); if (first) first.click();
-})();
+});
