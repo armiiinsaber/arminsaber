@@ -113,6 +113,8 @@ async function shot(browser, url, width) {
     await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
     await page.waitForFunction(() => [...document.images].every((i) => !i.getBoundingClientRect().width || (!i.dataset.src && i.complete && i.naturalWidth)), null, { timeout: 45000, polling: 100 });
     await page.waitForLoadState("networkidle");
+    // a picture can be a fraction of a pixel taller than its placeholder, so the height counts once they are in
+    await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
     await page.waitForTimeout(300);
     await page.evaluate(() => window.__seen());
     await page.waitForFunction(() => window.__idle(), null, { timeout: 15000, polling: 50 });
@@ -126,17 +128,11 @@ async function shot(browser, url, width) {
     // in slices, because a browser cannot photograph a very tall page in one piece
     const { height } = page.viewportSize();
     const photo = async () => { const out = []; for (let y = 0; y < height; y += SLICE) out.push(await page.screenshot({ clip: { x: 0, y, width, height: Math.min(SLICE, height - y) } })); return out; };
-    // Safari draws pictures coarsely after a resize and sharpens them half a second later,
-    // so photograph until two in a row match; the page is never reloaded, so a fault stays
-    let slices = await photo();
-    for (let i = 0; i < 6; i++) {
-      await page.waitForTimeout(600);
-      await page.evaluate(() => window.__seen());
-      const next = await photo(), same = next.every((x, k) => x.equals(slices[k]));
-      slices = next; if (same) break;
-    }
-    return { slices, height, errs };
-  } finally { await ctx.close(); }
+    // Safari draws pictures coarsely after a resize and sharpens them later, so a difference is only
+    // believed if it is still there after a rest. The page is never reloaded, so a real fault stays.
+    const again = async () => { await page.waitForTimeout(1500); await page.evaluate(() => window.__seen()); return photo(); };
+    return { slices: await photo(), again, height, errs, close: () => ctx.close() };
+  } catch (e) { await ctx.close(); throw e; }
 }
 /* what differs, how much and where */
 async function describe(browser, a, b, top) {
@@ -170,11 +166,14 @@ await Promise.all(ENGINES.map(async (engine) => {
     try { want = await shot(browser, local.url + p, w); } catch (e) { return fail(`${engine}  ${p} @${w}  local copy: ${e.message.split("\n")[0]}`); }
     for (const e of new Set(want.errs)) fail(`${engine}  ${p} @${w}  local copy: ${e}`);
     for (const [label, site] of others) {
+      let got;
       try {
-        const got = await shot(browser, site.url + p, w); compared++;
+        got = await shot(browser, site.url + p, w); compared++;
         for (const e of new Set(got.errs)) fail(`${engine}  ${p} @${w}  ${label}: ${e}`);
         const at = `${engine}  ${p} @${w}  ${label}`;
         if (got.height !== want.height) { broken++; fail(`${at}: the page is ${got.height}px tall, expected ${want.height}px`); continue; }
+        const same = () => want.slices.every((x, i) => x.equals(got.slices[i]));
+        for (let i = 0; i < 4 && !same(); i++) [want.slices, got.slices] = await Promise.all([want.again(), got.again()]);
         let differs = false;
         for (let i = 0; i < want.slices.length; i++) {
           if (got.slices[i].equals(want.slices[i])) continue;
@@ -187,7 +186,9 @@ await Promise.all(ENGINES.map(async (engine) => {
         }
         if (differs) broken++;
       } catch (e) { fail(`${engine}  ${p} @${w}  ${label}: ${e.message.split("\n")[0]}`); }
+      finally { await got?.close(); }
     }
+    await want.close();
   }, 4);
 
   /* 3. errors that only come with use */
